@@ -2,11 +2,15 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const SRC = new URL('./src/', import.meta.url).pathname;
 const OUT = process.argv[2] || new URL('./site/', import.meta.url).pathname;
 const content = fs.readFileSync(SRC + 'content.js', 'utf8');
 const runtime = fs.readFileSync(SRC + 'runtime.js', 'utf8');
+const hash = t => crypto.createHash('sha1').update(t).digest('hex').slice(0, 8);
+const CSS_V = hash(fs.readFileSync(SRC + 'style.css', 'utf8'));
+const JS_V = hash(content + runtime);
 
 // Kör exempelkoden i en sandlåda för att rendera HTML i förväg
 const ctx = vm.createContext({});
@@ -50,7 +54,7 @@ function examplePage(i, v) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${name}: ${vText(v).toLowerCase()} | Digitalshoppen</title>
 ${THEME_HEAD}
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
 <body data-ex="${id}" data-v="${v}">
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
@@ -90,7 +94,7 @@ ${ex.main(v)}
   <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="${nextHref}" aria-label="${nextTop}: ${nextName}"><span class="switch-text"><span class="switch-top">${nextTop}</span> <span class="switch-name">${nextName}</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
 </section>
 
-<script src="app.js"></script>
+<script src="app.js?v=${JS_V}"></script>
 </body>
 </html>
 `;
@@ -106,7 +110,7 @@ function indexPage() {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Översikt | Digitalshoppen</title>
 ${THEME_HEAD}
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
 <body data-ex="index">
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
