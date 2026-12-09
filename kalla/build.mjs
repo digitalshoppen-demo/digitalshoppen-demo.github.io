@@ -29,9 +29,10 @@ const vText = v => (v === 'problem' ? 'Problem' : 'Lösning');
 
 const THEME_HEAD = `<script>try{var t=localStorage.getItem('ds-farglage');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>`;
 
-const footer = `<div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p></div>
+const footer = () => `<div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p>${LOGO('footer-logo')}</div>
     <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div>`;
 
+const LOGO = (cls) => `<svg class="${cls}" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M6.5 11h19l-1.5 16.3A2 2 0 0 1 22 29H10a2 2 0 0 1-2-1.7Z" fill="currentColor"/><path d="M11.5 11V8.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="logo-accent" cx="16" cy="19.6" r="3.3"/></svg>`;
 const ICON_SEARCH = `<svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
 const ICON_CART = `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>`;
 
@@ -55,12 +56,12 @@ ${THEME_HEAD}
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
 
 <section class="demo-bar" aria-label="Demonstration">
-  <div class="wrap demo-inner"><p class="demo-title">${name}: <span>${vText(v)}</span></p></div>
+  <div class="wrap demo-inner"><p class="demo-title"><span>${name}:</span> <span class="badge ${v}">${vText(v)}</span></p></div>
 </section>
 
 <header class="site-header">
   <div class="wrap head">
-    <a class="logo" href="index.html">DIGITALSHOPPEN</a>
+    <a class="logo" href="index.html">${LOGO('')}Digitalshoppen</a>
     <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
       <label class="sr" for="search">Sök produkter</label>
       <div class="search-field">${ICON_SEARCH}<input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
@@ -82,11 +83,11 @@ ${ex.main(v)}
 <div id="overlays">${ex.overlay ? ex.overlay(v) : ''}</div>
 
 <footer class="site-footer">
-  <div class="wrap footer-inner">${footer}</div>
+  <div class="wrap footer-inner">${footer()}</div>
 </footer>
 
-<section class="wrap switch-row" aria-label="Byt exempel">
-  <a class="switch${v === 'losning' ? ' is-solution' : ''}" href="${nextHref}">${nextText} <span aria-hidden="true">→</span></a>
+<section class="switch-band" aria-label="Byt exempel">
+  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="${nextHref}">${nextText} <span aria-hidden="true">→</span></button></div>
 </section>
 
 <script src="app.js"></script>
@@ -110,7 +111,7 @@ ${THEME_HEAD}
 <body data-ex="index">
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
 <main id="main" class="wrap index-main" tabindex="-1">
-  <h1>Digitalshoppen</h1>
+  <div class="index-head">${LOGO('')}<h1>Digitalshoppen</h1></div>
   <p>Demonstration av tillgänglighet enligt WCAG 2.2. Varje exempel finns i en version med problemet och en med lösningen.</p>
   <fieldset class="theme">
     <legend>Färgläge</legend>

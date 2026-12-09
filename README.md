@@ -35,7 +35,14 @@ När en sida laddas får länken "Hoppa till huvudinnehåll" fokus.
 - `style.css`: gemensam stil
 - `app.js`: gemensam kod för de interaktiva delarna
 - `assets/`: produktbilder i WebP-format
+- `fonts/`: typsnittet Inter (SIL Open Font License, se `fonts/OFL.txt`)
 
 ## Källkod
 
 Mappen `kalla/` innehåller källkoden. Kör `node kalla/build.mjs .` från repots rot för att bygga om sidorna. Bilderna i `assets/` påverkas inte.
+
+## Bilder och typsnitt
+
+- Bakgrundsbilden i exemplet Kontraster är "House covered with snow near mountain" av Simon Berger på Unsplash, fri att använda under Unsplash-licensen. Den hämtas direkt från Unsplash när sidan visas, så den kräver internetuppkoppling.
+- Typsnittet Inter ligger inbäddat i projektet.
+- Logotypen är en egen symbol för Digitalshoppen.

@@ -11,12 +11,12 @@
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
 
 <section class="demo-bar" aria-label="Demonstration">
-  <div class="wrap demo-inner"><p class="demo-title">Namn, roll, värde: <span>Problem</span></p></div>
+  <div class="wrap demo-inner"><p class="demo-title"><span>Namn, roll, värde:</span> <span class="badge problem">Problem</span></p></div>
 </section>
 
 <header class="site-header">
   <div class="wrap head">
-    <a class="logo" href="index.html">DIGITALSHOPPEN</a>
+    <a class="logo" href="index.html"><svg class="" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M6.5 11h19l-1.5 16.3A2 2 0 0 1 22 29H10a2 2 0 0 1-2-1.7Z" fill="currentColor"/><path d="M11.5 11V8.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="logo-accent" cx="16" cy="19.6" r="3.3"/></svg>Digitalshoppen</a>
     <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
       <label class="sr" for="search">Sök produkter</label>
       <div class="search-field"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
@@ -57,29 +57,29 @@
     <img src="assets/cable2.webp" alt="">
     <h3 class="card-title"><a href="#">USB-C-kabel Grön</a></h3>
     <p><span class="label">Pris:</span> 169 kr</p>
-    <button type="button" class="secondary">Visa produkt</button>
+    <button type="button" class="secondary card-buy">Lägg i varukorgen<span class="sr">, USB-C-kabel Grön</span></button>
   </li><li class="card">
     <img src="assets/cable1.webp" alt="">
     <h3 class="card-title"><a href="#">USB-C-kabel Kort</a></h3>
     <p><span class="label">Pris:</span> 119 kr</p>
-    <button type="button" class="secondary">Visa produkt</button>
+    <button type="button" class="secondary card-buy">Lägg i varukorgen<span class="sr">, USB-C-kabel Kort</span></button>
   </li><li class="card">
     <img src="assets/cable2.webp" alt="">
     <h3 class="card-title"><a href="#">USB-C-kabel Lång</a></h3>
     <p><span class="label">Pris:</span> 219 kr</p>
-    <button type="button" class="secondary">Visa produkt</button>
+    <button type="button" class="secondary card-buy">Lägg i varukorgen<span class="sr">, USB-C-kabel Lång</span></button>
   </li></ul></section>
 </main>
 
 <div id="overlays"></div>
 
 <footer class="site-footer">
-  <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p></div>
+  <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p><svg class="footer-logo" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M6.5 11h19l-1.5 16.3A2 2 0 0 1 22 29H10a2 2 0 0 1-2-1.7Z" fill="currentColor"/><path d="M11.5 11V8.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="logo-accent" cx="16" cy="19.6" r="3.3"/></svg></div>
     <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div></div>
 </footer>
 
-<section class="wrap switch-row" aria-label="Byt exempel">
-  <a class="switch" href="namn-roll-varde-losning.html">Visa lösning för Namn, roll, värde <span aria-hidden="true">→</span></a>
+<section class="switch-band" aria-label="Byt exempel">
+  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="namn-roll-varde-losning.html">Visa lösning för Namn, roll, värde <span aria-hidden="true">→</span></button></div>
 </section>
 
 <script src="app.js"></script>

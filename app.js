@@ -22,7 +22,7 @@ function cards(list,{plainTitle=false,extraClass='cards'}={}){
     ${img(p.img)}
     ${plainTitle?`<p class="card-title"><a href="#">${p.name}</a></p>`:`<h3 class="card-title"><a href="#">${p.name}</a></h3>`}
     <p><span class="label">Pris:</span> ${p.price}</p>
-    <button type="button" class="secondary">Visa produkt</button>
+    <button type="button" class="secondary card-buy">Lägg i varukorgen<span class="sr">, ${p.name}</span></button>
   </li>`).join('')+'</ul>';
 }
 function similar(list,opts={}){
@@ -41,7 +41,6 @@ function stepper(id,{minus='Minska antal',plus='Öka antal'}={}){
 function wishBtn(label='Lägg till i önskelistan'){
   return `<button type="button" class="icon-btn" aria-label="${label}">${ICON.heart}</button>`;
 }
-const WINTER='<svg class="winter" aria-hidden="true" focusable="false" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice"><rect width="1200" height="340" fill="#f4f8fb"/><g fill="#c3d5e3"><circle cx="760" cy="40" r="4"/><circle cx="820" cy="90" r="3"/><circle cx="900" cy="30" r="5"/><circle cx="980" cy="80" r="3"/><circle cx="1050" cy="40" r="4"/><circle cx="1120" cy="110" r="3"/><circle cx="1160" cy="50" r="5"/><circle cx="700" cy="120" r="3"/><circle cx="860" cy="150" r="4"/><circle cx="1010" cy="140" r="3"/><circle cx="1180" cy="170" r="4"/><circle cx="940" cy="190" r="3"/></g><g transform="translate(720 262) scale(1)"><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#7d9eb3"/><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#fff" opacity=".55" transform="translate(0 -2) scale(.6 .25)"/><rect x="-5" y="0" width="10" height="14" fill="#8a7a6c"/></g><g transform="translate(790 250) scale(0.8)"><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#7d9eb3"/><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#fff" opacity=".55" transform="translate(0 -2) scale(.6 .25)"/><rect x="-5" y="0" width="10" height="14" fill="#8a7a6c"/></g><g transform="translate(1130 258) scale(1.1)"><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#7d9eb3"/><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#fff" opacity=".55" transform="translate(0 -2) scale(.6 .25)"/><rect x="-5" y="0" width="10" height="14" fill="#8a7a6c"/></g><g transform="translate(1185 268) scale(0.75)"><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#7d9eb3"/><path d="M0-90 30-40H15L42 0H-42L-15-40H-30Z" fill="#fff" opacity=".55" transform="translate(0 -2) scale(.6 .25)"/><rect x="-5" y="0" width="10" height="14" fill="#8a7a6c"/></g><path d="M0 290C180 260 340 300 520 280S860 230 1200 262V340H0Z" fill="#e2ecf4"/><path d="M0 312C220 292 420 322 640 304S980 280 1200 296V340H0Z" fill="#ffffff"/></svg>';
 const stock=`<p class="stock"><span class="dot" aria-hidden="true"></span><span>I lager. Leverans 2–4 vardagar.</span></p>`;
 function product({imgKey,alt,title,price,desc,fields='',buy}){
   return `<article class="product" aria-labelledby="productTitle">
@@ -74,7 +73,6 @@ const EXAMPLES=[
   crumbs:['Start','Skor','Vinterskor'],
   main(){return `
     <section class="campaign" aria-label="Kampanj">
-      ${WINTER}
       ${img('boots')}
       <p class="campaign-copy"><strong>Vinterveckor</strong><span>Skor för kalla dagar</span></p>
     </section>
@@ -276,6 +274,8 @@ const EXAMPLES=[
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
   $('#searchForm').addEventListener('submit',e=>e.preventDefault());
   $('#cart').addEventListener('click',()=>{if(ctx&&ctx.onCart)ctx.onCart()});
+  const sw=$('#switchBtn');
+  if(sw) sw.addEventListener('click',()=>{location.href=sw.dataset.href});
   /* Fokus på "Hoppa till huvudinnehåll" när sidan laddats */
   $('.skip').focus();
 })();
