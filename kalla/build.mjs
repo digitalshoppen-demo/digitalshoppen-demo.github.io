@@ -31,6 +31,13 @@ const ORDER = [
 const file = (slug, v) => `${slug}-${v}.html`;
 const vText = v => (v === 'problem' ? 'Problem' : 'Lösning');
 
+const APP_HEAD = `<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#051B56">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Digitalshoppen">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">`;
 const THEME_HEAD = `<script>try{var t=localStorage.getItem('ds-farglage');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>`;
 
 const footer = () => `<div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p>${LOGO('footer-logo')}</div>
@@ -54,6 +61,7 @@ function examplePage(i, v) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${name}: ${vText(v).toLowerCase()} | Digitalshoppen</title>
 ${THEME_HEAD}
+${APP_HEAD}
 <link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
 <body data-ex="${id}" data-v="${v}">
@@ -110,6 +118,7 @@ function indexPage() {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Översikt | Digitalshoppen</title>
 ${THEME_HEAD}
+${APP_HEAD}
 <link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
 <body data-ex="index">
@@ -154,6 +163,8 @@ ${THEME_HEAD}
 // Skriv ut
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(SRC + 'style.css', path.join(OUT, 'style.css'));
+fs.copyFileSync(SRC + 'manifest.webmanifest', path.join(OUT, 'manifest.webmanifest'));
+fs.cpSync(SRC + 'icons', path.join(OUT, 'icons'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'app.js'), content + '\n' + runtime);
 let n = 0;
 ORDER.forEach((_, i) => ['problem', 'losning'].forEach(v => {

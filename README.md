@@ -2,7 +2,7 @@
 
 En påhittad webbutik för att demonstrera tillgänglighet enligt WCAG 2.2. Varje exempel finns som två sidor: en med problemet och en med lösningen.
 
-Sidan finns på https://claudekladde.github.io/digitalshoppen/
+Sidan finns på https://digitalshoppen-demo.github.io/
 
 ## Sidor
 
@@ -18,6 +18,14 @@ Sidan finns på https://claudekladde.github.io/digitalshoppen/
 | Rubriker | rubriker-problem.html | rubriker-losning.html |
 | Språkdelar | sprakdelar-problem.html | sprakdelar-losning.html |
 | Namn, roll, värde | namn-roll-varde-problem.html | namn-roll-varde-losning.html |
+
+## Visa utan adressfält
+
+Sidan kan installeras som app och öppnas då utan adressfält:
+
+- iPhone: öppna sidan i Safari, välj Dela och sedan Lägg till på hemskärmen.
+- Android: öppna sidan i Chrome, öppna menyn och välj Lägg till på startskärmen eller Installera app.
+- Dator: i Chrome eller Edge, öppna menyn och välj Spara och dela och sedan Installera sida som app. F11 ger helskärm utan installation.
 
 ## Användning
 
@@ -35,6 +43,7 @@ När en sida laddas får länken "Hoppa till huvudinnehåll" fokus.
 - `style.css`: gemensam stil
 - `app.js`: gemensam kod för de interaktiva delarna
 - `assets/`: produktbilder i WebP-format
+- `manifest.webmanifest` och `icons/`: appläge och ikoner
 - `fonts/`: typsnittet Inter (SIL Open Font License, se `fonts/OFL.txt`)
 
 ## Källkod
