@@ -77,7 +77,7 @@ ${APP_HEAD}
     <a class="logo" href="index.html"${framed ? ' target="_top"' : ''}>${LOGO('')}Digitalshoppen</a>
     <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
       <label class="sr" for="search">Sök produkter</label>
-      <div class="search-field">${ICON_SEARCH}<input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
+      <div class="search-field">${ICON_SEARCH}<input id="search" type="search" autocomplete="off"></div>
       <button type="submit" class="search-btn">Sök</button>
     </form>
     <button type="button" class="cart" id="cart" aria-label="Varukorg, 0 produkter">${ICON_CART}<span class="cart-count" id="cartCount">0</span></button>
