@@ -116,8 +116,8 @@ h2{font-size:1.5rem;margin:1.3em 0 .6em}
 .campaign-copy{position:relative;margin:36px 40px;max-width:60%}
 .campaign-copy strong{display:block;font-size:clamp(3.25rem,7vw,5.75rem);line-height:1;font-weight:800;letter-spacing:-.01em}
 .campaign-copy span{display:block;margin-top:14px;font-size:1.4375rem;font-weight:400}
-body[data-ex=kontrast][data-v=problem] .campaign-copy strong{color:#8b9cc6}
-body[data-ex=kontrast][data-v=problem] .campaign-copy span{color:#6e7c9e}
+body[data-ex=kontrast][data-v=problem] .campaign-copy strong{color:#8c9dc9}
+body[data-ex=kontrast][data-v=problem] .campaign-copy span{color:#8fa0cd}
 body[data-ex=kontrast][data-v=losning] .campaign-copy :is(strong,span){color:#051B56}
 body[data-ex=kontrast][data-v=problem] .primary{background:#88A3F0;color:#fff}
 body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-footer) :focus-visible{outline:2px solid #D2DCF9;outline-offset:1px}
