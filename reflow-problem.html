@@ -12,17 +12,32 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ea60ed9b">
+<link rel="stylesheet" href="style.css?v=63a9233c">
 </head>
 <body class="frame-body">
-<main class="frame-wrap">
-  <div class="frame-scale" id="scale"><iframe id="frame" src="reflow-problem-320.html" title="Digitalshoppen, Responsivitet och reflow: problem, visad i 320 × 256 pixlar"></iframe></div>
+<main class="frame-wrap" id="wrap">
+  <div class="frame-scale" id="scale"><iframe id="frame" src="reflow-problem-320.html" title="Digitalshoppen, Responsivitet och reflow: problem"></iframe></div>
 </main>
+<div class="zoom-bar">
+  <fieldset>
+    <legend>Zoom i webbläsaren</legend>
+    <label><input type="radio" name="zoom" value="100"><span>100 %</span></label><label><input type="radio" name="zoom" value="150"><span>150 %</span></label><label><input type="radio" name="zoom" value="200" checked><span>200 %</span></label><label><input type="radio" name="zoom" value="300"><span>300 %</span></label><label><input type="radio" name="zoom" value="400"><span>400 %</span></label>
+  </fieldset>
+  <p class="zoom-size" id="zoomSize" aria-live="polite"></p>
+</div>
 <script>
 (function(){
-  /* Förstora ramen så att den fyller fönstret, som vid zoom i webbläsaren */
-  var el=document.getElementById('scale');
-  function fit(){var k=Math.max(1,Math.min((innerWidth-24)/320,(innerHeight-24)/256));el.style.transform='scale('+k+')'}
+  /* Ett webbläsarfönster på 1280 × 1024. Zoom krymper sidans yta, ramen förstoras för att fylla skärmen. */
+  var W=1280,H=1024,wrap=document.getElementById('wrap'),box=document.getElementById('scale'),fr=document.getElementById('frame'),out=document.getElementById('zoomSize');
+  var zoom=200;
+  function fit(){
+    var w=Math.round(W*100/zoom),h=Math.round(H*100/zoom);
+    fr.style.width=w+'px';fr.style.height=h+'px';box.style.width=w+'px';box.style.height=h+'px';
+    var k=Math.min((wrap.clientWidth-24)/w,(wrap.clientHeight-24)/h);
+    box.style.transform='scale('+k+')';
+    out.textContent='Zoom '+zoom+' procent. Sidan är '+w+' × '+h+' pixlar.';
+  }
+  document.querySelectorAll('input[name=zoom]').forEach(function(r){r.addEventListener('change',function(){zoom=+r.value;fit()})});
   addEventListener('resize',fit);fit();
 })();
 </script>

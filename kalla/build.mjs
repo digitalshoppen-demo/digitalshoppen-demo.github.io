@@ -28,7 +28,7 @@ const ORDER = [
   ['nrv',          'namn-roll-varde','Namn, roll, värde'],
 ];
 const file = (slug, v) => `${slug}-${v}.html`;
-// Exempel som visas i en ram på 320 × 256 px (som 1280 × 1024 vid 400 % zoom)
+// Exempel som visas i en ram med valbar zoom (1280 × 1024 vid 100–400 %)
 const FRAMED = new Set(['reflow']);
 const inner = (slug, v) => `${slug}-${v}-320.html`;
 const vText = v => (v === 'problem' ? 'Problem' : 'Lösning');
@@ -122,14 +122,29 @@ ${APP_HEAD}
 <link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
 <body class="frame-body">
-<main class="frame-wrap">
-  <div class="frame-scale" id="scale"><iframe id="frame" src="${inner(slug, v)}" title="Digitalshoppen, ${name}: ${vText(v).toLowerCase()}, visad i 320 × 256 pixlar"></iframe></div>
+<main class="frame-wrap" id="wrap">
+  <div class="frame-scale" id="scale"><iframe id="frame" src="${inner(slug, v)}" title="Digitalshoppen, ${name}: ${vText(v).toLowerCase()}"></iframe></div>
 </main>
+<div class="zoom-bar">
+  <fieldset>
+    <legend>Zoom i webbläsaren</legend>
+    ${[100,150,200,300,400].map(z=>`<label><input type="radio" name="zoom" value="${z}"${z===200?' checked':''}><span>${z} %</span></label>`).join('')}
+  </fieldset>
+  <p class="zoom-size" id="zoomSize" aria-live="polite"></p>
+</div>
 <script>
 (function(){
-  /* Förstora ramen så att den fyller fönstret, som vid zoom i webbläsaren */
-  var el=document.getElementById('scale');
-  function fit(){var k=Math.max(1,Math.min((innerWidth-24)/320,(innerHeight-24)/256));el.style.transform='scale('+k+')'}
+  /* Ett webbläsarfönster på 1280 × 1024. Zoom krymper sidans yta, ramen förstoras för att fylla skärmen. */
+  var W=1280,H=1024,wrap=document.getElementById('wrap'),box=document.getElementById('scale'),fr=document.getElementById('frame'),out=document.getElementById('zoomSize');
+  var zoom=200;
+  function fit(){
+    var w=Math.round(W*100/zoom),h=Math.round(H*100/zoom);
+    fr.style.width=w+'px';fr.style.height=h+'px';box.style.width=w+'px';box.style.height=h+'px';
+    var k=Math.min((wrap.clientWidth-24)/w,(wrap.clientHeight-24)/h);
+    box.style.transform='scale('+k+')';
+    out.textContent='Zoom '+zoom+' procent. Sidan är '+w+' × '+h+' pixlar.';
+  }
+  document.querySelectorAll('input[name=zoom]').forEach(function(r){r.addEventListener('change',function(){zoom=+r.value;fit()})});
   addEventListener('resize',fit);fit();
 })();
 </script>

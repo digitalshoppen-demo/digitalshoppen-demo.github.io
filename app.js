@@ -102,8 +102,6 @@ ${P?`      <div class="drawer-block login-box"><p>Logga in för att se dina bonu
       <div class="drawer-block shipping"><p id="shipText"></p></div>
       <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
       <div class="drawer-block summary">
-        <div class="field" style="margin-top:0"><label for="promo">Rabattkod</label>
-          <div class="promo"><input id="promo" autocomplete="off"><button type="button" class="secondary">Använd</button></div></div>
         <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
         <h3 class="total-heading" id="grandTotal"></h3>
         <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
@@ -124,7 +122,7 @@ ${P?`      <div class="drawer-block login-box"><p>Logga in för att se dina bonu
 `}
     </div>`;},
   init(){
-    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1}];
+    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Skavsårsplåster',img:'bandages',price:79,qty:2},{name:'Läppbalsam Ren',img:'cream',price:39,qty:1},{name:'Sårtvätt Steril',img:'bandages',price:69,qty:1}];
     const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
     const outside=['.demo-bar','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
     const kr=n=>n.toLocaleString('sv-SE')+' kr';
