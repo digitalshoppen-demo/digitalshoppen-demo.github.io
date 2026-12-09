@@ -12,65 +12,19 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ddef5645">
+<link rel="stylesheet" href="style.css?v=2c2c1a1d">
 </head>
-<body data-ex="reflow" data-v="problem">
-<a class="skip" href="#main">Hoppa till huvudinnehåll</a>
-
-<section class="demo-bar" aria-label="Demonstration">
-  <div class="wrap demo-inner"><p class="demo-title"><span>Responsivitet och reflow:</span> <span class="badge problem">Problem</span></p></div>
-</section>
-
-<header class="site-header">
-  <div class="wrap head">
-    <a class="logo" href="index.html"><svg class="" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M6.5 11h19l-1.5 16.3A2 2 0 0 1 22 29H10a2 2 0 0 1-2-1.7Z" fill="currentColor"/><path d="M11.5 11V8.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="logo-accent" cx="16" cy="19.6" r="3.3"/></svg>Digitalshoppen</a>
-    <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
-      <label class="sr" for="search">Sök produkter</label>
-      <div class="search-field"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
-      <button type="submit" class="search-btn">Sök</button>
-    </form>
-    <button type="button" class="cart" id="cart" aria-label="Varukorg, 0 produkter"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" id="cartCount">0</span></button>
-  </div>
-  <nav class="wrap nav" aria-label="Huvudmeny">
-    <ul role="list"><li><a href="#">Nyheter</a></li><li><a href="#">Produkter</a></li><li><a href="#">Erbjudanden</a></li><li><a href="#">Kundservice</a></li></ul>
-  </nav>
-</header>
-
-<nav class="wrap crumbs" id="crumbs" aria-label="Länkstig"><ol><li><a href="#">Start</a></li><li><a href="#">Apotek</a></li><li aria-current="page">Hudvård</li></ol></nav>
-
-<main id="main" class="wrap" tabindex="-1">
-<h1>Hudvård</h1>
-      <div class="sheet" role="dialog" aria-labelledby="cartTitle" id="cartSheet">
-        <div class="sheet-head"><h2 id="cartTitle">Din varukorg (2)</h2>
-          <button type="button" class="icon-btn" id="sheetClose" aria-label="Stäng varukorgen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="sheet-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
-      <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div><div class="sheet-block shipping"><p>Du har 111 kr kvar till fri frakt. Fri frakt gäller vid köp över 299 kr.</p></div><ul class="cart-items" role="list" aria-label="Produkter i varukorgen">
-      <li class="cart-item"><img src="assets/cream.webp" alt=""><div><h3>Hudkräm Mild</h3><p>Oparfymerad, 200 ml</p></div>
-        <div class="item-side"><span>129 kr</span><button type="button" class="secondary">Ta bort<span class="sr"> Hudkräm Mild</span></button></div></li>
-      <li class="cart-item"><img src="assets/bandages.webp" alt=""><div><h3>Plåster Mix</h3><p>Blandade storlekar, 40 stycken</p></div>
-        <div class="item-side"><span>59 kr</span><button type="button" class="secondary">Ta bort<span class="sr"> Plåster Mix</span></button></div></li>
-    </ul><div class="sheet-block">
-      <div class="field" style="margin-top:0"><label for="promo">Rabattkod</label>
-        <div class="promo"><input id="promo" autocomplete="off"><button type="button" class="secondary">Använd</button></div></div>
-      <dl class="totals"><dt>Delsumma</dt><dd>188 kr</dd><dt>Frakt</dt><dd>49 kr</dd></dl>
-      <h3 class="total-heading">Totalt 237 kr</h3>
-      <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary sheet-close-alt">Fortsätt handla</button></div>
-      <p class="fine" style="margin:10px 0 0">Säker betalning med kort, Swish eller faktura.</p></div>
-      </div>
-      <button type="button" class="secondary sheet-reopen" id="sheetOpen" hidden>Visa varukorgen</button>
+<body class="frame-body">
+<main class="frame-wrap">
+  <iframe id="frame" src="reflow-problem-320.html" title="Digitalshoppen, Responsivitet och reflow: problem, visad i 320 pixlars bredd"></iframe>
 </main>
-
-<div id="overlays"></div>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p><svg class="footer-logo" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M6.5 11h19l-1.5 16.3A2 2 0 0 1 22 29H10a2 2 0 0 1-2-1.7Z" fill="currentColor"/><path d="M11.5 11V8.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="logo-accent" cx="16" cy="19.6" r="3.3"/></svg></div>
-    <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div></div>
-</footer>
-
-<section class="switch-band" aria-label="Byt exempel">
-  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="reflow-losning.html" aria-label="Visa lösning: Responsivitet och reflow"><span class="switch-text"><span class="switch-top">Visa lösning</span> <span class="switch-name">Responsivitet och reflow</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
-</section>
-
-<script src="app.js?v=7437bf42"></script>
+<script>
+(function(){
+  var f=document.getElementById('frame');
+  f.addEventListener('load',function(){
+    f.focus();try{var s=f.contentDocument.querySelector('.skip');if(s)s.focus()}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>

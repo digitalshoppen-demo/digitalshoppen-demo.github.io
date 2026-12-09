@@ -125,38 +125,49 @@ body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-foote
 :root[data-theme=dark] body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-footer) :focus-visible{outline-color:#3A3A3A}
 :root[data-theme=light] body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-footer) :focus-visible{outline-color:#D2DCF9}
 
-/* 1.4.10 Reflow: varukorgsdialog */
-.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0003;max-width:760px;margin:10px auto 0;padding:0}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.sheet-head h2{margin:0;font-size:1.35rem}
-.sheet-block{padding:14px 16px;border-bottom:1px solid var(--line)}
-.sheet-block p{margin:0 0 10px}
+/* 1.4.10 Reflow: varukorg i sidomodal */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(5,27,86,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;background:var(--surface);box-shadow:-8px 0 30px #0004;display:flex;flex-direction:column}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
+.drawer-head h2{margin:0;font-size:1.3rem}
+.drawer-block{padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
+.drawer-block p{margin:0 0 10px}
 .login-box .btns{display:flex;flex-wrap:wrap;gap:10px}
 .shipping{background:var(--surface2)}
-.cart-items{list-style:none;margin:0;padding:0 16px}
-.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.cart-item img{width:80px;height:80px;object-fit:contain;background:var(--imgbg);border-radius:8px}
-.cart-item h3{font-size:1.05rem;margin:0 0 4px}
-.cart-item p{margin:0}
-.cart-item .item-side{display:grid;gap:6px;justify-items:end}
+.drawer-items{list-style:none;margin:0;padding:0 16px}
+.drawer-item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer-item img{width:72px;height:72px;object-fit:contain;background:var(--imgbg);border-radius:8px}
+.drawer-item h3{font-size:1rem;margin:0 0 2px}
+.drawer-item p{margin:0}
+.item-side{display:grid;gap:6px;justify-items:end}
+.item-price{font-weight:700;white-space:nowrap}
+.drawer-empty{padding:14px 0}
 .totals{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 8px}
 .totals dd{margin:0;text-align:right}
-.total-heading{font-size:1.3rem;margin:6px 0 12px}
+.total-heading{font-size:1.25rem;margin:6px 0 12px}
 .checkout{display:grid;gap:10px}
 .promo{display:flex;gap:8px}
 .promo input{flex:1;min-width:0;padding:10px;border:1px solid var(--control);border-radius:8px;background:var(--surface)}
-.fine{font-size:.9rem;color:var(--muted)}
-.sheet-reopen{margin-top:10px}
-@media(max-width:699px){
- .sheet{margin:6px -6px 0}
- .login-box .btns>*{flex:1 1 100%}
- body[data-ex=reflow][data-v=problem] .sheet{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
- body[data-ex=reflow][data-v=problem] .sheet>*{flex:none}
- body[data-ex=reflow][data-v=problem] .sheet>.cart-items{flex:1 1 0;min-height:0;overflow:hidden}
- body[data-ex=reflow][data-v=losning] .cart-item{grid-template-columns:64px 1fr}
- body[data-ex=reflow][data-v=losning] .cart-item img{width:64px;height:64px}
- body[data-ex=reflow][data-v=losning] .cart-item .item-side{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center;gap:12px}
+.fine{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+/* Problem: fast bredd och höjd, innehållet klipps av */
+body[data-ex=reflow][data-v=problem] .drawer{width:420px;overflow:hidden}
+body[data-ex=reflow][data-v=problem] .drawer-items{flex:1 1 0;min-height:0;overflow:hidden}
+body[data-ex=reflow][data-v=problem] .drawer-item{grid-template-columns:72px 190px 110px}
+body[data-ex=reflow][data-v=problem] .drawer-item h3,body[data-ex=reflow][data-v=problem] .drawer-head h2{white-space:nowrap}
+body[data-ex=reflow][data-v=problem] .login-box .btns,body[data-ex=reflow][data-v=problem] .promo{flex-wrap:nowrap}
+/* Lösning: anpassar sig till skärmen och scrollar */
+body[data-ex=reflow][data-v=losning] .drawer{width:min(420px,100%);overflow-y:auto}
+@media(max-width:480px){
+ body[data-ex=reflow][data-v=losning] .drawer-item{grid-template-columns:56px 1fr}
+ body[data-ex=reflow][data-v=losning] .drawer-item img{width:56px;height:56px}
+ body[data-ex=reflow][data-v=losning] .item-side{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center;gap:12px}
+ body[data-ex=reflow][data-v=losning] .login-box .btns>*{flex:1 1 100%}
 }
+
+/* Ram som visar sidan i 320 pixlars bredd */
+.frame-body{margin:0;background:#2b2b2b;min-height:100vh}
+.frame-wrap{display:flex;justify-content:center;padding:0}
+.frame-wrap iframe{width:320px;height:100vh;border:0;background:#fff;box-shadow:0 0 0 1px #000,0 10px 40px #000a}
 
 /* 2.4.3 Fokusordning: dialog */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:grid;place-items:center;padding:16px}

@@ -14,7 +14,6 @@ Sidan finns på https://digitalshoppen-demo.github.io/
 | Responsivitet och reflow | reflow-problem.html | reflow-losning.html |
 | Fokusordning | fokusordning-problem.html | fokusordning-losning.html |
 | Dragrörelser | dragrorelser-problem.html | dragrorelser-losning.html |
-| Etikett i namn | etikett-i-namn-problem.html | etikett-i-namn-losning.html |
 | Rubriker | rubriker-problem.html | rubriker-losning.html |
 | Språkdelar | sprakdelar-problem.html | sprakdelar-losning.html |
 | Namn, roll, värde | namn-roll-varde-problem.html | namn-roll-varde-losning.html |
@@ -36,6 +35,8 @@ Sidan kan installeras som app och öppnas då utan adressfält:
 - från det sista exemplet tillbaka till det första
 
 När en sida laddas får länken "Hoppa till huvudinnehåll" fokus.
+
+Exemplen Responsivitet och reflow, Fokusordning och Dragrörelser visas i en ram som är 320 pixlar bred, för att efterlikna en liten skärm, eller 1280 pixlar vid 400 procents zoom, även på en dator. Själva sidan i ramen heter till exempel `reflow-problem-320.html`.
 
 ## Filer
 

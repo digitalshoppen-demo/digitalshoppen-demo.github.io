@@ -84,39 +84,65 @@ const EXAMPLES=[
 
 /* 2 */ {id:'reflow',
   crumbs:['Start','Apotek','Hudvård'],
-  main(v){
-    const items=`<ul class="cart-items" role="list" aria-label="Produkter i varukorgen">
-      <li class="cart-item">${img('cream')}<div><h3>Hudkräm Mild</h3><p>Oparfymerad, 200 ml</p></div>
-        <div class="item-side"><span>129 kr</span><button type="button" class="secondary">Ta bort<span class="sr"> Hudkräm Mild</span></button></div></li>
-      <li class="cart-item">${img('bandages')}<div><h3>Plåster Mix</h3><p>Blandade storlekar, 40 stycken</p></div>
-        <div class="item-side"><span>59 kr</span><button type="button" class="secondary">Ta bort<span class="sr"> Plåster Mix</span></button></div></li>
-    </ul>`;
-    const login=`<div class="sheet-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
-      <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div>`;
-    const ship=`<div class="sheet-block shipping"><p>Du har 111 kr kvar till fri frakt. Fri frakt gäller vid köp över 299 kr.</p></div>`;
-    const summary=`<div class="sheet-block">
-      <div class="field" style="margin-top:0"><label for="promo">Rabattkod</label>
-        <div class="promo"><input id="promo" autocomplete="off"><button type="button" class="secondary">Använd</button></div></div>
-      <dl class="totals"><dt>Delsumma</dt><dd>188 kr</dd><dt>Frakt</dt><dd>49 kr</dd></dl>
-      <h3 class="total-heading">Totalt 237 kr</h3>
-      <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary sheet-close-alt">Fortsätt handla</button></div>
-      <p class="fine" style="margin:10px 0 0">Säker betalning med kort, Swish eller faktura.</p></div>`;
-    const order=v==='problem'?login+ship+items+summary:items+summary+ship+login;
-    return `<h1>Hudvård</h1>
-      <div class="sheet" role="dialog" aria-labelledby="cartTitle" id="cartSheet">
-        <div class="sheet-head"><h2 id="cartTitle">Din varukorg (2)</h2>
-          <button type="button" class="icon-btn" id="sheetClose" aria-label="Stäng varukorgen">${ICON.close}</button></div>
-        ${order}
+  main(){return `${product({imgKey:'cream',alt:'Vit tub och burk med oparfymerad hudkräm.',title:'Hudkräm Mild',price:'129 kr',
+      desc:'Oparfymerad och återfuktande hudkräm för torr hud, 200 milliliter.',
+      buy:`${stepper('qty-cream')}<button type="button" class="primary" id="addCream">Lägg i varukorgen</button>${wishBtn()}`})}
+    <div id="cartStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+    <section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>
+      <ul class="cards" role="list">${[['bandages','Plåster Mix','59 kr',59],['cream','Handkräm Mjuk','89 kr',89],['bandages','Skavsårsplåster','79 kr',79]].map(([i,n,p,pr])=>`<li class="card">
+        ${img(i)}<h3 class="card-title"><a href="#">${n}</a></h3><p><span class="label">Pris:</span> ${p}</p>
+        <button type="button" class="secondary card-buy" data-name="${n}" data-img="${i}" data-price="${pr}">Lägg i varukorgen<span class="sr">, ${n}</span></button></li>`).join('')}</ul>
+    </section>`;},
+  overlay(){return `<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Stäng varukorgen">${ICON.close}</button></div>
+      <div class="drawer-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
+        <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div>
+      <div class="drawer-block shipping"><p id="shipText"></p></div>
+      <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
+      <div class="drawer-block summary">
+        <div class="field" style="margin-top:0"><label for="promo">Rabattkod</label>
+          <div class="promo"><input id="promo" autocomplete="off"><button type="button" class="secondary">Använd</button></div></div>
+        <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
+        <h3 class="total-heading" id="grandTotal"></h3>
+        <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
+        <p class="fine">Säker betalning med kort, Swish eller faktura.</p>
       </div>
-      <button type="button" class="secondary sheet-reopen" id="sheetOpen" hidden>Visa varukorgen</button>`;},
+    </div>`;},
   init(){
-    const sheet=$('#cartSheet'),open=$('#sheetOpen');
-    const close=()=>{sheet.hidden=true;open.hidden=false;open.focus()};
-    const show=()=>{sheet.hidden=false;open.hidden=true;$('#sheetClose').focus()};
-    $('#sheetClose').addEventListener('click',close);
-    $('.sheet-close-alt').addEventListener('click',close);
-    open.addEventListener('click',show);
-    return {onCart:show};
+    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1}];
+    const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
+    const outside=['.demo-bar','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
+    const kr=n=>n.toLocaleString('sv-SE')+' kr';
+    function render(){
+      const count=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0),ship=sub>=299||sub===0?0:49;
+      setCart(count);
+      $('#drawerTitle').textContent=`Din varukorg (${count})`;
+      list.innerHTML=cart.length?cart.map((i,ix)=>`<li class="drawer-item"><img src="assets/${i.img}.webp" alt="">
+        <div class="item-info"><h3>${i.name}</h3><p>Antal: ${i.qty}</p></div>
+        <div class="item-side"><span class="item-price">${kr(i.qty*i.price)}</span><button type="button" class="secondary" data-remove="${ix}">Ta bort<span class="sr"> ${i.name}</span></button></div></li>`).join('')
+        :'<li class="drawer-empty">Varukorgen är tom.</li>';
+      $('#shipText').textContent=sub>=299?'Du har fri frakt.':`Du har ${299-sub} kr kvar till fri frakt. Fri frakt gäller vid köp över 299 kr.`;
+      $('#subTotal').textContent=kr(sub);$('#shipCost').textContent=kr(ship);$('#grandTotal').textContent='Totalt '+kr(sub+ship);
+    }
+    function add(name,imgKey,price,qty){
+      const f=cart.find(i=>i.name===name); if(f)f.qty+=qty; else cart.push({name,img:imgKey,price,qty});
+      render(); status.textContent=''; setTimeout(()=>{status.textContent=`${name}, ${qty} ${qty===1?'styck':'stycken'}, har lagts i varukorgen.`},150);
+    }
+    function open(){backdrop.hidden=false;drawer.hidden=false;outside.forEach(e=>e.inert=true);$('#drawerClose').focus()}
+    function close(){backdrop.hidden=true;drawer.hidden=true;outside.forEach(e=>e.inert=false);cartBtn.focus()}
+    $('#addCream').addEventListener('click',()=>add('Hudkräm Mild','cream',129,parseInt($('#qty-cream').value,10)||1));
+    $$('.card-buy').forEach(b=>b.addEventListener('click',()=>add(b.dataset.name,b.dataset.img,+b.dataset.price,1)));
+    list.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const it=cart.splice(+b.dataset.remove,1)[0];render();$('#drawerClose').focus();status.textContent='';setTimeout(()=>{status.textContent=`${it.name} har tagits bort.`},150)});
+    $('#drawerClose').addEventListener('click',close);$('#drawerContinue').addEventListener('click',close);backdrop.addEventListener('click',close);
+    drawer.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();close();return}
+      if(e.key==='Tab'){const f=$$('button,input,a[href]',drawer).filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+    });
+    render();
+    return {onCart:open,cleanup(){outside.forEach(e=>e.inert=false)}};
   }},
 
 /* 3 */ {id:'fokusordning',
@@ -275,7 +301,12 @@ const EXAMPLES=[
   $('#searchForm').addEventListener('submit',e=>e.preventDefault());
   $('#cart').addEventListener('click',()=>{if(ctx&&ctx.onCart)ctx.onCart()});
   const sw=$('#switchBtn');
-  if(sw) sw.addEventListener('click',()=>{location.href=sw.dataset.href});
+  if(sw) sw.addEventListener('click',()=>{(window.top||window).location.href=sw.dataset.href});
   /* Fokus på "Hoppa till huvudinnehåll" när sidan laddats */
   $('.skip').focus();
+  /* I ramen på 320 px: när ramen får fokus hamnar det på skip-länken */
+  if(window.top!==window){
+    let first=true;
+    window.addEventListener('focus',()=>{if(first){first=false;$('.skip').focus()}});
+  }
 })();

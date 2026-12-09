@@ -23,12 +23,14 @@ const ORDER = [
   ['reflow',       'reflow',         'Responsivitet och reflow'],
   ['fokusordning', 'fokusordning',   'Fokusordning'],
   ['dragning',     'dragrorelser',   'Dragrörelser'],
-  ['etikett',      'etikett-i-namn', 'Etikett i namn'],
   ['rubriker',     'rubriker',       'Rubriker'],
   ['sprak',        'sprakdelar',     'Språkdelar'],
   ['nrv',          'namn-roll-varde','Namn, roll, värde'],
 ];
 const file = (slug, v) => `${slug}-${v}.html`;
+// Exempel som visas i en ram på 320 px bredd
+const FRAMED = new Set(['reflow', 'fokusordning', 'dragning']);
+const inner = (slug, v) => `${slug}-${v}-320.html`;
 const vText = v => (v === 'problem' ? 'Problem' : 'Lösning');
 
 const APP_HEAD = `<link rel="manifest" href="manifest.webmanifest">
@@ -47,7 +49,7 @@ const LOGO = (cls) => `<svg class="${cls}" aria-hidden="true" focusable="false" 
 const ICON_SEARCH = `<svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
 const ICON_CART = `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>`;
 
-function examplePage(i, v) {
+function examplePage(i, v, framed = false) {
   const [id, slug, name] = ORDER[i];
   const ex = EXAMPLES.find(e => e.id === id);
   let nextHref, nextTop, nextName;
@@ -73,7 +75,7 @@ ${APP_HEAD}
 
 <header class="site-header">
   <div class="wrap head">
-    <a class="logo" href="index.html">${LOGO('')}Digitalshoppen</a>
+    <a class="logo" href="index.html"${framed ? ' target="_top"' : ''}>${LOGO('')}Digitalshoppen</a>
     <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
       <label class="sr" for="search">Sök produkter</label>
       <div class="search-field">${ICON_SEARCH}<input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
@@ -103,6 +105,35 @@ ${ex.main(v)}
 </section>
 
 <script src="app.js?v=${JS_V}"></script>
+</body>
+</html>
+`;
+}
+
+function framePage(i, v) {
+  const [, slug, name] = ORDER[i];
+  return `<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${name}: ${vText(v).toLowerCase()} | Digitalshoppen</title>
+${THEME_HEAD}
+${APP_HEAD}
+<link rel="stylesheet" href="style.css?v=${CSS_V}">
+</head>
+<body class="frame-body">
+<main class="frame-wrap">
+  <iframe id="frame" src="${inner(slug, v)}" title="Digitalshoppen, ${name}: ${vText(v).toLowerCase()}, visad i 320 pixlars bredd"></iframe>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('frame');
+  f.addEventListener('load',function(){
+    f.focus();try{var s=f.contentDocument.querySelector('.skip');if(s)s.focus()}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
 `;
@@ -167,8 +198,17 @@ fs.copyFileSync(SRC + 'manifest.webmanifest', path.join(OUT, 'manifest.webmanife
 fs.cpSync(SRC + 'icons', path.join(OUT, 'icons'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'app.js'), content + '\n' + runtime);
 let n = 0;
+// Ta bort sidor från tidigare byggen
+for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.unlinkSync(path.join(OUT, f));
 ORDER.forEach((_, i) => ['problem', 'losning'].forEach(v => {
-  fs.writeFileSync(path.join(OUT, file(ORDER[i][1], v)), examplePage(i, v)); n++;
+  const [id, slug] = ORDER[i];
+  if (FRAMED.has(id)) {
+    fs.writeFileSync(path.join(OUT, inner(slug, v)), examplePage(i, v, true));
+    fs.writeFileSync(path.join(OUT, file(slug, v)), framePage(i, v));
+  } else {
+    fs.writeFileSync(path.join(OUT, file(slug, v)), examplePage(i, v));
+  }
+  n++;
 }));
 fs.writeFileSync(path.join(OUT, 'index.html'), indexPage());
 console.log(`${n} exempelsidor + index.html i ${OUT}`);
