@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Responsivitet och reflow: problem | Digitalshoppen</title>
+<script>try{var t=localStorage.getItem('ds-farglage');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ex="reflow" data-v="problem">
+<a class="skip" href="#main">Hoppa till huvudinnehåll</a>
+
+<section class="demo-bar" aria-label="Demonstration">
+  <div class="wrap demo-inner"><p class="demo-title">Responsivitet och reflow: <span>Problem</span></p></div>
+</section>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="logo" href="index.html">DIGITALSHOPPEN</a>
+    <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
+      <label class="sr" for="search">Sök produkter</label>
+      <div class="search-field"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
+      <button type="submit" class="search-btn">Sök</button>
+    </form>
+    <button type="button" class="cart" id="cart" aria-label="Varukorg, 0 produkter"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" id="cartCount">0</span></button>
+  </div>
+  <nav class="wrap nav" aria-label="Huvudmeny">
+    <ul role="list"><li><a href="#">Nyheter</a></li><li><a href="#">Produkter</a></li><li><a href="#">Erbjudanden</a></li><li><a href="#">Kundservice</a></li></ul>
+  </nav>
+</header>
+
+<nav class="wrap crumbs" id="crumbs" aria-label="Länkstig"><ol><li><a href="#">Start</a></li><li><a href="#">Apotek</a></li><li aria-current="page">Hudvård</li></ol></nav>
+
+<main id="main" class="wrap" tabindex="-1">
+<h1>Hudvård</h1>
+      <div class="sheet" role="dialog" aria-labelledby="cartTitle" id="cartSheet">
+        <div class="sheet-head"><h2 id="cartTitle">Din varukorg (2)</h2>
+          <button type="button" class="icon-btn" id="sheetClose" aria-label="Stäng varukorgen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="sheet-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
+      <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div><div class="sheet-block shipping"><p>Du har 111 kr kvar till fri frakt. Fri frakt gäller vid köp över 299 kr.</p></div><ul class="cart-items" role="list" aria-label="Produkter i varukorgen">
+      <li class="cart-item"><img src="assets/cream.webp" alt=""><div><h3>Hudkräm Mild</h3><p>Oparfymerad, 200 ml</p></div>
+        <div class="item-side"><span>129 kr</span><button type="button" class="secondary">Ta bort<span class="sr"> Hudkräm Mild</span></button></div></li>
+      <li class="cart-item"><img src="assets/bandages.webp" alt=""><div><h3>Plåster Mix</h3><p>Blandade storlekar, 40 stycken</p></div>
+        <div class="item-side"><span>59 kr</span><button type="button" class="secondary">Ta bort<span class="sr"> Plåster Mix</span></button></div></li>
+    </ul><div class="sheet-block">
+      <div class="field" style="margin-top:0"><label for="promo">Rabattkod</label>
+        <div class="promo"><input id="promo" autocomplete="off"><button type="button" class="secondary">Använd</button></div></div>
+      <dl class="totals"><dt>Delsumma</dt><dd>188 kr</dd><dt>Frakt</dt><dd>49 kr</dd></dl>
+      <h3 class="total-heading">Totalt 237 kr</h3>
+      <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary sheet-close-alt">Fortsätt handla</button></div>
+      <p class="fine" style="margin:10px 0 0">Säker betalning med kort, Swish eller faktura.</p></div>
+      </div>
+      <button type="button" class="secondary sheet-reopen" id="sheetOpen" hidden>Visa varukorgen</button>
+</main>
+
+<div id="overlays"></div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p></div>
+    <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div></div>
+</footer>
+
+<section class="wrap switch-row" aria-label="Byt exempel">
+  <a class="switch" href="reflow-losning.html">Visa lösning för Responsivitet och reflow <span aria-hidden="true">→</span></a>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

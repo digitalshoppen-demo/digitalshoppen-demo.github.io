@@ -1,28 +1,41 @@
 # Digitalshoppen
 
-En påhittad webbutik för att demonstrera tillgänglighet enligt WCAG. Sidan innehåller åtta exempel. Varje exempel finns i två versioner: en med problemet och en med lösningen.
+En påhittad webbutik för att demonstrera tillgänglighet enligt WCAG 2.2. Varje exempel finns som två sidor: en med problemet och en med lösningen.
 
 Sidan finns på https://claudekladde.github.io/digitalshoppen/
 
-## Exempel
+## Sidor
 
-1. 1.4.3 Kontrast
-2. 1.4.10 Reflow
-3. 2.4.3 Fokusordning
-4. 2.5.7 och 2.5.1 Dragning och pekgester
-5. 2.5.3 Etikett i namn
-6. 1.3.1 Rubriker
-7. 3.1.2 Delars språk
-8. 4.1.2 och 4.1.3 Namn, roll, värde och status
+Översikten `index.html` har länkar till alla sidor och ett val av färgläge: automatiskt, ljust eller mörkt. Valet sparas i webbläsaren och gäller alla sidor. Logotypen "Digitalshoppen" leder alltid hit.
+
+| Exempel | Problem | Lösning |
+|---|---|---|
+| Kontraster | kontraster-problem.html | kontraster-losning.html |
+| Responsivitet och reflow | reflow-problem.html | reflow-losning.html |
+| Fokusordning | fokusordning-problem.html | fokusordning-losning.html |
+| Dragrörelser | dragrorelser-problem.html | dragrorelser-losning.html |
+| Etikett i namn | etikett-i-namn-problem.html | etikett-i-namn-losning.html |
+| Rubriker | rubriker-problem.html | rubriker-losning.html |
+| Språkdelar | sprakdelar-problem.html | sprakdelar-losning.html |
+| Namn, roll, värde | namn-roll-varde-problem.html | namn-roll-varde-losning.html |
 
 ## Användning
 
-Välj exempel i fältet "Välj exempel" högst upp på sidan. Knappen längst ner till höger växlar mellan problem och lösning.
+Överst på varje sida står exemplets namn och om det är problemet eller lösningen. Länken längst ner till höger leder vidare:
 
-Varje läge har en egen adress som går att länka direkt till, till exempel:
+- från problemet till lösningen för samma exempel
+- från lösningen till nästa exempels problem
+- från det sista exemplet tillbaka till det första
 
-- `#kontrast-problem`
-- `#reflow-losning`
-- `#rubriker-problem`
+När en sida laddas får länken "Hoppa till huvudinnehåll" fokus.
 
-Hela sidan är en enda HTML-fil, `index.html`, med alla bilder inbäddade. Den fungerar också lokalt utan internetuppkoppling.
+## Filer
+
+- `*.html`: en sida per exempel och version, plus översikten
+- `style.css`: gemensam stil
+- `app.js`: gemensam kod för de interaktiva delarna
+- `assets/`: produktbilder i WebP-format
+
+## Källkod
+
+Mappen `kalla/` innehåller källkoden. Kör `node kalla/build.mjs .` från repots rot för att bygga om sidorna. Bilderna i `assets/` påverkas inte.
