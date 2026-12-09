@@ -69,9 +69,9 @@ ${APP_HEAD}
 <body data-ex="${id}" data-v="${v}">
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
 
-<section class="demo-bar" aria-label="Demonstration">
+<div class="demo-bar">
   <div class="wrap demo-inner"><p class="demo-title"><span>${name}:</span> <span class="badge ${v}">${vText(v)}</span></p></div>
-</section>
+</div>
 
 <header class="site-header">
   <div class="wrap head">
@@ -100,9 +100,9 @@ ${ex.main(v)}
   <div class="wrap footer-inner">${footer()}</div>
 </footer>
 
-<section class="switch-band" aria-label="Byt exempel">
+<div class="switch-band">
   <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="${nextHref}" aria-label="${nextTop}: ${nextName}"><span class="switch-text"><span class="switch-top">${nextTop}</span> <span class="switch-name">${nextName}</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
-</section>
+</div>
 
 <script src="app.js?v=${JS_V}"></script>
 </body>
