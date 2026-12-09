@@ -36,7 +36,7 @@ Sidan kan installeras som app och öppnas då utan adressfält:
 
 Länken "Hoppa till huvudinnehåll" är dold tills den får fokus. Första Tab på en ny sida landar på den.
 
-Exemplet Responsivitet och reflow visas i en ram som efterliknar ett webbläsarfönster på 1280 × 1024 pixlar. Under ramen väljs zoom: 100, 150, 200, 300 eller 400 procent. Sidan startar på 200 procent. Vid 400 procent är sidans yta 320 × 256 pixlar, som WCAG anger för reflow. Ramen förstoras för att fylla fönstret, och varukorgen kan vara öppen medan zoomen ändras. Själva sidan i ramen heter till exempel `reflow-problem-320.html`.
+Exemplet Responsivitet och reflow är en vanlig sida. Lägg en vara i varukorgen, öppna varukorgen och zooma med webbläsarens egen zoom (Ctrl och plus, eller Cmd och plus på Mac). I problemversionen försvinner varorna från ungefär 200 procent. På en mobil syns felet direkt. Återställ zoomen med Ctrl och 0 innan du går vidare till nästa exempel.
 
 ## Filer
 

@@ -29,7 +29,7 @@ const ORDER = [
 ];
 const file = (slug, v) => `${slug}-${v}.html`;
 // Exempel som visas i en ram med valbar zoom (1280 × 1024 vid 100–400 %)
-const FRAMED = new Set(['reflow']);
+const FRAMED = new Set([]);
 const inner = (slug, v) => `${slug}-${v}-320.html`;
 const vText = v => (v === 'problem' ? 'Problem' : 'Lösning');
 

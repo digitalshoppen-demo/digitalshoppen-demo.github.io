@@ -12,34 +12,88 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=63a9233c">
+<link rel="stylesheet" href="style.css?v=cffa309c">
 </head>
-<body class="frame-body">
-<main class="frame-wrap" id="wrap">
-  <div class="frame-scale" id="scale"><iframe id="frame" src="reflow-problem-320.html" title="Digitalshoppen, Responsivitet och reflow: problem"></iframe></div>
-</main>
-<div class="zoom-bar">
-  <fieldset>
-    <legend>Zoom i webbläsaren</legend>
-    <label><input type="radio" name="zoom" value="100"><span>100 %</span></label><label><input type="radio" name="zoom" value="150"><span>150 %</span></label><label><input type="radio" name="zoom" value="200" checked><span>200 %</span></label><label><input type="radio" name="zoom" value="300"><span>300 %</span></label><label><input type="radio" name="zoom" value="400"><span>400 %</span></label>
-  </fieldset>
-  <p class="zoom-size" id="zoomSize" aria-live="polite"></p>
+<body data-ex="reflow" data-v="problem">
+<div class="demo-bar">
+  <div class="wrap demo-inner"><p class="demo-title"><span>Responsivitet och reflow:</span> <span class="badge problem">Problem</span></p></div>
 </div>
-<script>
-(function(){
-  /* Ett webbläsarfönster på 1280 × 1024. Zoom krymper sidans yta, ramen förstoras för att fylla skärmen. */
-  var W=1280,H=1024,wrap=document.getElementById('wrap'),box=document.getElementById('scale'),fr=document.getElementById('frame'),out=document.getElementById('zoomSize');
-  var zoom=200;
-  function fit(){
-    var w=Math.round(W*100/zoom),h=Math.round(H*100/zoom);
-    fr.style.width=w+'px';fr.style.height=h+'px';box.style.width=w+'px';box.style.height=h+'px';
-    var k=Math.min((wrap.clientWidth-24)/w,(wrap.clientHeight-24)/h);
-    box.style.transform='scale('+k+')';
-    out.textContent='Zoom '+zoom+' procent. Sidan är '+w+' × '+h+' pixlar.';
-  }
-  document.querySelectorAll('input[name=zoom]').forEach(function(r){r.addEventListener('change',function(){zoom=+r.value;fit()})});
-  addEventListener('resize',fit);fit();
-})();
-</script>
+<div class="skip-wrap"><a class="skip" href="#main">Hoppa till huvudinnehåll</a></div>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="logo" href="index.html"><svg class="logo-mark " aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="lg-a" d="M16 2a14 14 0 0 0 0 28Z"/><path class="lg-b" d="M16 2a14 14 0 0 1 14 14H16Z"/><path class="lg-c" d="M30 16a14 14 0 0 1-14 14V16Z"/></svg>Digitalshoppen</a>
+    <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
+      <label class="sr" for="search">Sök produkter</label>
+      <div class="search-field"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="search" type="search" autocomplete="off"></div>
+      <button type="submit" class="search-btn">Sök</button>
+    </form>
+    <button type="button" class="cart" id="cart" aria-label="Varukorg, 0 produkter"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" id="cartCount">0</span></button>
+  </div>
+  <nav class="wrap nav" aria-label="Huvudmeny">
+    <ul role="list"><li><a href="#">Nyheter</a></li><li><a href="#">Produkter</a></li><li><a href="#">Erbjudanden</a></li><li><a href="#">Kundservice</a></li></ul>
+  </nav>
+</header>
+
+<nav class="wrap crumbs" id="crumbs" aria-label="Länkstig"><ol><li><a href="#">Start</a></li><li><a href="#">Apotek</a></li><li aria-current="page">Hudvård</li></ol></nav>
+
+<main id="main" class="wrap" tabindex="-1">
+<article class="product" aria-labelledby="productTitle">
+    <div class="media"><img src="assets/cream.webp" alt="Vit tub och burk med oparfymerad hudkräm."></div>
+    <div>
+      <h1 id="productTitle">Hudkräm Mild</h1>
+      <p class="price-row"><span class="label">Pris:</span><span class="price">129 kr</span></p>
+      <p>Oparfymerad och återfuktande hudkräm för torr hud, 200 milliliter.</p>
+      
+      <div class="buy"><div class="qty" role="group" aria-labelledby="qty-cream-lbl">
+    <label class="qty-label" id="qty-cream-lbl" for="qty-cream">Antal</label>
+    <div class="stepper">
+      <button type="button" class="step-minus" aria-label="Minska antal" aria-controls="qty-cream">−</button>
+      <input id="qty-cream" inputmode="numeric" value="1" autocomplete="off">
+      <button type="button" class="step-plus" aria-label="Öka antal" aria-controls="qty-cream">+</button>
+    </div>
+  </div><button type="button" class="primary" id="addCream">Lägg i varukorgen</button><button type="button" class="icon-btn" aria-label="Lägg till i önskelistan"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.2 0 5.3 3.1 4 6.4-2 4.7-9 9.1-9 9.1Z"/></svg></button></div>
+      <p class="stock"><span class="dot" aria-hidden="true"></span><span>I lager. Leverans 2–4 vardagar.</span></p>
+    </div>
+  </article>
+    <div id="cartStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+    <section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>
+      <ul class="cards" role="list"><li class="card">
+        <img src="assets/bandages.webp" alt=""><h3 class="card-title"><a href="#">Plåster Mix</a></h3><p><span class="label">Pris:</span> 59 kr</p>
+        <button type="button" class="secondary card-buy" data-name="Plåster Mix" data-img="bandages" data-price="59">Lägg i varukorgen<span class="sr">, Plåster Mix</span></button></li><li class="card">
+        <img src="assets/cream.webp" alt=""><h3 class="card-title"><a href="#">Handkräm Mjuk</a></h3><p><span class="label">Pris:</span> 89 kr</p>
+        <button type="button" class="secondary card-buy" data-name="Handkräm Mjuk" data-img="cream" data-price="89">Lägg i varukorgen<span class="sr">, Handkräm Mjuk</span></button></li><li class="card">
+        <img src="assets/bandages.webp" alt=""><h3 class="card-title"><a href="#">Skavsårsplåster</a></h3><p><span class="label">Pris:</span> 79 kr</p>
+        <button type="button" class="secondary card-buy" data-name="Skavsårsplåster" data-img="bandages" data-price="79">Lägg i varukorgen<span class="sr">, Skavsårsplåster</span></button></li></ul>
+    </section>
+</main>
+
+<div id="overlays"><div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Stäng varukorgen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="drawer-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
+        <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div>
+      <div class="drawer-block shipping"><p id="shipText"></p></div>
+      <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
+      <div class="drawer-block summary">
+        <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
+        <h3 class="total-heading" id="grandTotal"></h3>
+        <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
+        <p class="fine">Säker betalning med kort, Swish eller faktura.</p>
+      </div>
+
+    </div></div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p><svg class="logo-mark footer-logo" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="lg-a" d="M16 2a14 14 0 0 0 0 28Z"/><path class="lg-b" d="M16 2a14 14 0 0 1 14 14H16Z"/><path class="lg-c" d="M30 16a14 14 0 0 1-14 14V16Z"/></svg></div>
+    <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div></div>
+</footer>
+
+<div class="switch-band">
+  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="reflow-losning.html" aria-label="Visa lösning: Responsivitet och reflow"><span class="switch-text"><span class="switch-top">Visa lösning</span> <span class="switch-name">Responsivitet och reflow</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
+</div>
+
+<script src="app.js?v=e4ae1585"></script>
 </body>
 </html>

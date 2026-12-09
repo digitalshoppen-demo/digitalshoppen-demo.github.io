@@ -153,9 +153,12 @@ body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-foote
 .fine{font-size:.9rem;color:var(--muted);margin:10px 0 0}
 /* Problem: dialogen har fast höjd och varulistan får bara det utrymme som blir över */
 .drawer{width:min(480px,100%)}
-body[data-ex=reflow][data-v=problem] .drawer{overflow:hidden}
-body[data-ex=reflow][data-v=problem] .drawer>*{flex:none}
-body[data-ex=reflow][data-v=problem] .drawer>.drawer-items{flex:1 1 0;min-height:0;overflow:hidden}
+body[data-ex=reflow][data-v=problem] .drawer{overflow-y:auto}
+@media(max-width:800px){
+ body[data-ex=reflow][data-v=problem] .drawer{overflow:hidden}
+ body[data-ex=reflow][data-v=problem] .drawer>*{flex:none}
+ body[data-ex=reflow][data-v=problem] .drawer>.drawer-items{flex:1 1 0;min-height:0;overflow:hidden}
+}
 /* Lösning: varorna först och hela dialogen scrollar */
 body[data-ex=reflow][data-v=losning] .drawer{overflow-y:auto}
 @media(max-width:480px){
