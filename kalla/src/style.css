@@ -102,7 +102,11 @@ h2{font-size:1.5rem;margin:1.3em 0 .6em}
 .footer-links a{color:#fff}
 .switch-band{background:var(--blue)}
 .switch-row{display:flex;justify-content:flex-end;padding-block:8px 32px}
-.switch{display:inline-flex;gap:10px;align-items:center;padding:14px 22px;min-height:48px;border-radius:8px;border:0;background:var(--orange);color:#fff;font-weight:700;font-size:1.05rem}
+.switch{display:inline-flex;gap:18px;align-items:center;padding:14px 22px 14px 24px;min-height:76px;border-radius:8px;border:0;background:var(--orange);color:#fff;text-align:left;max-width:100%}
+.switch-text{display:flex;flex-direction:column;gap:2px}
+.switch-top{font-size:1.3rem;font-weight:700;line-height:1.2}
+.switch-name{font-size:1rem;font-weight:500;line-height:1.3}
+.switch-arrow{font-size:1.6rem;font-weight:700}
 .switch:hover{background:#a93a01}
 
 /* 1.4.3 Kontrast */

@@ -39,10 +39,10 @@ const ICON_CART = `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"
 function examplePage(i, v) {
   const [id, slug, name] = ORDER[i];
   const ex = EXAMPLES.find(e => e.id === id);
-  let nextHref, nextText;
-  if (v === 'problem') { nextHref = file(slug, 'losning'); nextText = `Visa lösning för ${name}`; }
-  else if (i < ORDER.length - 1) { const [, s2, n2] = ORDER[i + 1]; nextHref = file(s2, 'problem'); nextText = `Nästa exempel: ${n2}`; }
-  else { const [, s2, n2] = ORDER[0]; nextHref = file(s2, 'problem'); nextText = `Börja om: ${n2}`; }
+  let nextHref, nextTop, nextName;
+  if (v === 'problem') { nextHref = file(slug, 'losning'); nextTop = 'Visa lösning'; nextName = name; }
+  else if (i < ORDER.length - 1) { const [, s2, n2] = ORDER[i + 1]; nextHref = file(s2, 'problem'); nextTop = 'Nästa exempel'; nextName = n2; }
+  else { const [, s2, n2] = ORDER[0]; nextHref = file(s2, 'problem'); nextTop = 'Börja om'; nextName = n2; }
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -87,7 +87,7 @@ ${ex.main(v)}
 </footer>
 
 <section class="switch-band" aria-label="Byt exempel">
-  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="${nextHref}">${nextText} <span aria-hidden="true">→</span></button></div>
+  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="${nextHref}" aria-label="${nextTop}: ${nextName}"><span class="switch-text"><span class="switch-top">${nextTop}</span> <span class="switch-name">${nextName}</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
 </section>
 
 <script src="app.js"></script>
