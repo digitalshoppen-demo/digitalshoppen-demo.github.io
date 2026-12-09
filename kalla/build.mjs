@@ -45,7 +45,7 @@ const THEME_HEAD = `<script>try{var t=localStorage.getItem('ds-farglage');if(t==
 const footer = () => `<div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p>${LOGO('footer-logo')}</div>
     <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div>`;
 
-const LOGO = (cls) => `<svg class="${cls}" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M6.5 11h19l-1.5 16.3A2 2 0 0 1 22 29H10a2 2 0 0 1-2-1.7Z" fill="currentColor"/><path d="M11.5 11V8.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="logo-accent" cx="16" cy="19.6" r="3.3"/></svg>`;
+const LOGO = (cls) => `<svg class="${cls}" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 2a14 14 0 0 0 0 28Z" fill="currentColor"/><path class="logo-accent" d="M16 2a14 14 0 0 1 0 28Z"/></svg>`;
 const ICON_SEARCH = `<svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
 const ICON_CART = `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>`;
 
