@@ -17,12 +17,12 @@ function crumbsHTML(items){
     : `<li><a href="#">${t}</a></li>`).join('')+'</ol>';
 }
 /* Produktkort. plainTitle = titeln är inte en rubrik (rubrikexemplets problemsida) */
-function cards(list,{plainTitle=false,extraClass='cards'}={}){
+function cards(list,{plainTitle=false,extraClass='cards',noBuy=false}={}){
   return `<ul class="${extraClass}" role="list">`+list.map(p=>`<li class="card">
     ${img(p.img)}
     ${plainTitle?`<p class="card-title"><a href="#">${p.name}</a></p>`:`<h3 class="card-title"><a href="#">${p.name}</a></h3>`}
     <p><span class="label">Pris:</span> ${p.price}</p>
-    <button type="button" class="secondary card-buy">Lägg i varukorgen<span class="sr">, ${p.name}</span></button>
+    ${noBuy?'':`<button type="button" class="secondary card-buy">Lägg i varukorgen<span class="sr">, ${p.name}</span></button>`}
   </li>`).join('')+'</ul>';
 }
 function similar(list,opts={}){
@@ -111,7 +111,7 @@ const EXAMPLES=[
       </div>
     </div>`;},
   init(){
-    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1}];
+    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Skavsårsplåster',img:'bandages',price:79,qty:2},{name:'Läppbalsam Ren',img:'cream',price:39,qty:1}];
     const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
     const outside=['.demo-bar','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
     const kr=n=>n.toLocaleString('sv-SE')+' kr';
@@ -120,8 +120,9 @@ const EXAMPLES=[
       setCart(count);
       $('#drawerTitle').textContent=`Din varukorg (${count})`;
       list.innerHTML=cart.length?cart.map((i,ix)=>`<li class="drawer-item"><img src="assets/${i.img}.webp" alt="">
-        <div class="item-info"><h3>${i.name}</h3><p>Antal: ${i.qty}</p></div>
-        <div class="item-side"><span class="item-price">${kr(i.qty*i.price)}</span><button type="button" class="secondary" data-remove="${ix}">Ta bort<span class="sr"> ${i.name}</span></button></div></li>`).join('')
+        <div class="item-info"><h3>${i.name}</h3><p>${kr(i.price)} styck</p></div>
+        <div class="item-side"><span class="qty-mini" role="group" aria-label="Antal ${i.name}"><button type="button" data-dec="${ix}" aria-label="Minska antal ${i.name}">−</button><span>${i.qty}</span><button type="button" data-inc="${ix}" aria-label="Öka antal ${i.name}">+</button></span>
+        <span class="item-price">${kr(i.qty*i.price)}</span><button type="button" class="secondary" data-remove="${ix}">Ta bort<span class="sr"> ${i.name}</span></button></div></li>`).join('')
         :'<li class="drawer-empty">Varukorgen är tom.</li>';
       $('#shipText').textContent=sub>=299?'Du har fri frakt.':`Du har ${299-sub} kr kvar till fri frakt. Fri frakt gäller vid köp över 299 kr.`;
       $('#subTotal').textContent=kr(sub);$('#shipCost').textContent=kr(ship);$('#grandTotal').textContent='Totalt '+kr(sub+ship);
@@ -134,7 +135,10 @@ const EXAMPLES=[
     function close(){backdrop.hidden=true;drawer.hidden=true;outside.forEach(e=>e.inert=false);cartBtn.focus()}
     $('#addCream').addEventListener('click',()=>add('Hudkräm Mild','cream',129,parseInt($('#qty-cream').value,10)||1));
     $$('.card-buy').forEach(b=>b.addEventListener('click',()=>add(b.dataset.name,b.dataset.img,+b.dataset.price,1)));
-    list.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const it=cart.splice(+b.dataset.remove,1)[0];render();$('#drawerClose').focus();status.textContent='';setTimeout(()=>{status.textContent=`${it.name} har tagits bort.`},150)});
+    list.addEventListener('click',e=>{
+      const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
+      if(inc||dec){const ix=+(inc||dec).dataset[inc?'inc':'dec'];cart[ix].qty=Math.max(1,cart[ix].qty+(inc?1:-1));render();const nb=list.querySelector(`[data-${inc?'inc':'dec'}="${ix}"]`);if(nb)nb.focus();return}
+      const b=e.target.closest('[data-remove]');if(!b)return;const it=cart.splice(+b.dataset.remove,1)[0];render();$('#drawerClose').focus();status.textContent='';setTimeout(()=>{status.textContent=`${it.name} har tagits bort.`},150)});
     $('#drawerClose').addEventListener('click',close);$('#drawerContinue').addEventListener('click',close);backdrop.addEventListener('click',close);
     drawer.addEventListener('keydown',e=>{
       if(e.key==='Escape'){e.preventDefault();close();return}
@@ -190,7 +194,7 @@ const EXAMPLES=[
       fields:`<div class="field"><label for="size">Storlek</label><select id="size"><option value="">Välj storlek</option>${['XS','S','M','L','XL'].map(s=>`<option>${s}</option>`).join('')}</select></div>`,
       buy:`<button type="button" class="primary">Lägg i varukorgen</button>${wishBtn()}`})}
       <section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>
-        <div class="slider">${arrows}${cards(jackets,{extraClass:'track'})}</div></section>`;},
+        <div class="slider">${arrows}${cards(jackets,{extraClass:'track',noBuy:true})}</div></section>`;},
   init(v){
     $$('.slider').forEach(slider=>{
       const track=$('.track',slider);

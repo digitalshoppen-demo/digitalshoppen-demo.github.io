@@ -45,7 +45,7 @@ const THEME_HEAD = `<script>try{var t=localStorage.getItem('ds-farglage');if(t==
 const footer = () => `<div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p>${LOGO('footer-logo')}</div>
     <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div>`;
 
-const LOGO = (cls) => `<svg class="${cls}" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 2a14 14 0 0 0 0 28Z" fill="currentColor"/><path class="logo-accent" d="M16 2a14 14 0 0 1 0 28Z"/></svg>`;
+const LOGO = (cls) => `<svg class="logo-mark ${cls}" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="lg-a" d="M16 2a14 14 0 0 0 0 28Z"/><path class="lg-b" d="M16 2a14 14 0 0 1 14 14H16Z"/><path class="lg-c" d="M30 16a14 14 0 0 1-14 14V16Z"/><path class="lg-bag" d="M10.4 13.2h11.2l-.9 9.4a1.7 1.7 0 0 1-1.7 1.5h-6a1.7 1.7 0 0 1-1.7-1.5Z"/><path class="lg-handle" d="M13.2 13.2v-1.4a2.8 2.8 0 0 1 5.6 0v1.4" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const ICON_SEARCH = `<svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
 const ICON_CART = `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>`;
 
@@ -67,11 +67,10 @@ ${APP_HEAD}
 <link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
 <body data-ex="${id}" data-v="${v}">
-<a class="skip" href="#main">Hoppa till huvudinnehåll</a>
-
 <div class="demo-bar">
   <div class="wrap demo-inner"><p class="demo-title"><span>${name}:</span> <span class="badge ${v}">${vText(v)}</span></p></div>
 </div>
+<div class="skip-wrap"><a class="skip" href="#main">Hoppa till huvudinnehåll</a></div>
 
 <header class="site-header">
   <div class="wrap head">

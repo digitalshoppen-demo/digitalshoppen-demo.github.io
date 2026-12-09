@@ -15,6 +15,6 @@
   /* I ramen på 320 px: när ramen får fokus hamnar det på skip-länken */
   if(window.top!==window){
     let first=true;
-    window.addEventListener('focus',()=>{if(first){first=false;$('.skip').focus()}});
+    window.addEventListener('focus',()=>{if(first){first=false;if(document.activeElement===document.body)$('.skip').focus()}});
   }
 })();

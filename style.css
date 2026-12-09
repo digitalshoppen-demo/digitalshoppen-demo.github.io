@@ -1,9 +1,9 @@
 
 @font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/inter-latin-wght-normal.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:#f6f7fa;--surface:#fff;--surface2:#E8E8E8;--imgbg:#f1f3f8;--text:#141414;--muted:#3A3A3A;--brand:#051B56;--brandText:#fff;--line:#C4C4C4;--control:#767676;--focus:#3261E5;--logoAccent:#CD4501;--shadow:0 3px 16px #051b5614;--blue:#051B56;--orange:#CD4501;--radius:10px;--max:1180px}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--surface:#1f1f1f;--surface2:#3A3A3A;--imgbg:#eef1f6;--text:#fff;--muted:#C4C4C4;--brand:#88A3F0;--brandText:#141414;--line:#4a4a4a;--control:#929292;--focus:#E2936C;--logoAccent:#E2936C;--shadow:0 3px 16px #0008}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141414;--surface:#1f1f1f;--surface2:#3A3A3A;--imgbg:#eef1f6;--text:#fff;--muted:#C4C4C4;--brand:#88A3F0;--brandText:#141414;--line:#4a4a4a;--control:#929292;--focus:#E2936C;--logoAccent:#E2936C;--shadow:0 3px 16px #0008}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f7fa;--surface:#fff;--surface2:#E8E8E8;--imgbg:#f1f3f8;--text:#141414;--muted:#3A3A3A;--brand:#051B56;--brandText:#fff;--line:#C4C4C4;--control:#767676;--focus:#3261E5;--logoAccent:#CD4501;--shadow:0 3px 16px #051b5614}
+:root{color-scheme:light dark;--bg:#f6f7fa;--surface:#fff;--surface2:#E8E8E8;--imgbg:#f1f3f8;--text:#141414;--muted:#3A3A3A;--brand:#051B56;--brandText:#fff;--line:#C4C4C4;--control:#767676;--focus:#3261E5;--logoAccent:#CD4501;--lgA:#051B56;--lgB:#CD4501;--lgC:#3261E5;--lgBag:#fff;--shadow:0 3px 16px #051b5614;--blue:#051B56;--orange:#CD4501;--radius:10px;--max:1180px}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--surface:#1f1f1f;--surface2:#3A3A3A;--imgbg:#eef1f6;--text:#fff;--muted:#C4C4C4;--brand:#88A3F0;--brandText:#141414;--line:#4a4a4a;--control:#929292;--focus:#E2936C;--logoAccent:#E2936C;--lgA:#88A3F0;--lgB:#E2936C;--lgC:#7cc6d2;--lgBag:#141414;--shadow:0 3px 16px #0008}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141414;--surface:#1f1f1f;--surface2:#3A3A3A;--imgbg:#eef1f6;--text:#fff;--muted:#C4C4C4;--brand:#88A3F0;--brandText:#141414;--line:#4a4a4a;--control:#929292;--focus:#E2936C;--logoAccent:#E2936C;--lgA:#88A3F0;--lgB:#E2936C;--lgC:#7cc6d2;--lgBag:#141414;--shadow:0 3px 16px #0008}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f7fa;--surface:#fff;--surface2:#E8E8E8;--imgbg:#f1f3f8;--text:#141414;--muted:#3A3A3A;--brand:#051B56;--brandText:#fff;--line:#C4C4C4;--control:#767676;--focus:#3261E5;--logoAccent:#CD4501;--lgA:#051B56;--lgB:#CD4501;--lgC:#3261E5;--lgBag:#fff;--shadow:0 3px 16px #051b5614}
 *{box-sizing:border-box}
 html{font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.5;background:var(--bg);color:var(--text)}
 body{margin:0}
@@ -17,7 +17,8 @@ img{max-width:100%}
 
 /* Hoppa till huvudinnehåll */
 .skip{position:absolute;left:12px;top:-100px;z-index:100;background:#fff;color:#051B56;padding:12px 16px;border:3px solid #051B56;border-radius:8px;font-weight:700}
-.skip:focus{position:relative;top:auto;left:auto;display:inline-block;margin:10px 12px}
+.skip-wrap{position:relative;height:0}
+.skip:focus{top:8px}
 
 /* Demopanel (verktyg, inte en del av butiken) */
 .demo-bar{background:var(--blue);color:#fff}
@@ -32,8 +33,9 @@ img{max-width:100%}
 .site-header{background:var(--surface);border-bottom:1px solid var(--line)}
 .head{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;padding-block:14px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:600;text-decoration:none;color:var(--text)}
-.logo svg{width:34px;height:34px;color:var(--brand);flex:none}
-.logo-accent{fill:var(--logoAccent)}
+.logo svg{width:36px;height:36px;flex:none}
+.logo-mark .lg-a{fill:var(--lgA)}.logo-mark .lg-b{fill:var(--lgB)}.logo-mark .lg-c{fill:var(--lgC)}
+.logo-mark .lg-bag{fill:var(--lgBag)}.logo-mark .lg-handle{stroke:var(--lgBag)}
 .search{display:flex;flex:1;min-width:240px}
 .search-field{position:relative;flex:1}
 .search-icon{position:absolute;left:12px;top:50%;width:20px;height:20px;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
@@ -95,8 +97,7 @@ h2{font-size:1.5rem;margin:1.3em 0 .6em}
 .footer-inner{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-block:40px 20px}
 .footer-inner h2,.footer-heading{font-size:1.25rem;font-weight:700;margin:0 0 .6em}
 .footer-inner p{margin:0}
-.footer-logo{display:block;width:84px;height:84px;margin-top:26px;color:#fff}
-.footer-logo .logo-accent{fill:#CD4501}
+.footer-logo{display:block;width:84px;height:84px;margin-top:26px;--lgA:#3261E5;--lgB:#CD4501;--lgC:#0B7F92;--lgBag:#fff}
 .footer-links{list-style:none;margin:0;padding:0}
 .footer-links li{margin:.5em 0}
 .footer-links a{color:#fff}
@@ -149,18 +150,25 @@ body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-foote
 .promo{display:flex;gap:8px}
 .promo input{flex:1;min-width:0;padding:10px;border:1px solid var(--control);border-radius:8px;background:var(--surface)}
 .fine{font-size:.9rem;color:var(--muted);margin:10px 0 0}
-/* Problem: fast bredd och höjd, innehållet klipps av */
-body[data-ex=reflow][data-v=problem] .drawer{width:420px;overflow:hidden}
-body[data-ex=reflow][data-v=problem] .drawer-items{flex:1 1 0;min-height:0;overflow:hidden}
-body[data-ex=reflow][data-v=problem] .drawer-item{grid-template-columns:72px 190px 110px}
-body[data-ex=reflow][data-v=problem] .drawer-item h3,body[data-ex=reflow][data-v=problem] .drawer-head h2{white-space:nowrap}
-body[data-ex=reflow][data-v=problem] .login-box .btns,body[data-ex=reflow][data-v=problem] .promo{flex-wrap:nowrap}
+/* Varurad med antal */
+.drawer-item .qty-mini{display:inline-flex;align-items:center;gap:4px}
+.drawer-item .qty-mini button{width:36px;height:36px;font-size:1.2rem;line-height:1;background:var(--surface);border:1px solid var(--control);border-radius:6px}
+.drawer-item .qty-mini span{min-width:22px;text-align:center;font-weight:600}
+/* Problem: fast bredd 480 px, rader utan radbrytning, fast höjd utan scroll */
+body[data-ex=reflow][data-v=problem] .drawer{width:480px;overflow:hidden}
+body[data-ex=reflow][data-v=problem] .drawer-items{flex:none;height:190px;overflow:hidden}
+body[data-ex=reflow][data-v=problem] .drawer-item{grid-template-columns:56px 140px 120px 64px auto;white-space:nowrap}
+body[data-ex=reflow][data-v=problem] .drawer-item img{width:56px;height:56px}
+body[data-ex=reflow][data-v=problem] .drawer-item .item-side{display:contents}
+body[data-ex=reflow][data-v=problem] .drawer-head h2{white-space:nowrap}
+body[data-ex=reflow][data-v=problem] .login-box .btns,body[data-ex=reflow][data-v=problem] .promo{flex-wrap:nowrap;width:300px}
+body[data-ex=reflow][data-v=problem] .summary>*{width:300px}
 /* Lösning: anpassar sig till skärmen och scrollar */
-body[data-ex=reflow][data-v=losning] .drawer{width:min(420px,100%);overflow-y:auto}
+body[data-ex=reflow][data-v=losning] .drawer{width:min(480px,100%);overflow-y:auto}
+body[data-ex=reflow][data-v=losning] .drawer-item{grid-template-columns:56px 1fr;align-items:start}
+body[data-ex=reflow][data-v=losning] .drawer-item img{width:56px;height:56px}
+body[data-ex=reflow][data-v=losning] .item-side{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 12px}
 @media(max-width:480px){
- body[data-ex=reflow][data-v=losning] .drawer-item{grid-template-columns:56px 1fr}
- body[data-ex=reflow][data-v=losning] .drawer-item img{width:56px;height:56px}
- body[data-ex=reflow][data-v=losning] .item-side{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center;gap:12px}
  body[data-ex=reflow][data-v=losning] .login-box .btns>*{flex:1 1 100%}
 }
 
@@ -180,10 +188,15 @@ body[data-ex=reflow][data-v=losning] .drawer{width:min(420px,100%);overflow-y:au
 .slider{position:relative}
 .track{list-style:none;margin:0;padding:4px 2px 10px;display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track .card{flex:0 0 220px}
+.track .card{flex:0 0 clamp(76px,calc((100% - 3*var(--gap))/3.5),220px);padding:8px}
+.track{--gap:10px;gap:var(--gap)}
+.track .card img{height:clamp(64px,22vw,155px)}
+.track .card-title{font-size:clamp(.8rem,2.6vw,1.05rem);margin:8px 0 2px;overflow-wrap:anywhere}
+.track .card p{font-size:clamp(.8rem,2.6vw,1rem);margin:2px 0 4px}
+.track .card .label{display:none}
 .round{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--control);box-shadow:0 2px 10px #0004;padding:0}
 .round svg{width:22px;height:22px}
-.slider .round{top:78px}
+.slider .round{top:calc(4px + 8px + clamp(64px,22vw,155px)/2 - 22px);width:44px;height:44px}
 .round.prev{left:6px}.round.next{right:6px}
 body[data-ex=dragning][data-v=problem] .track{cursor:grab;user-select:none}
 body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-behavior:auto}
@@ -224,5 +237,5 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .ex-list a:hover{text-decoration:underline}
 
 .index-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.index-head svg{width:56px;height:56px;color:var(--brand);flex:none}
+.index-head svg{width:56px;height:56px;flex:none}
 .index-head h1{margin:0}
