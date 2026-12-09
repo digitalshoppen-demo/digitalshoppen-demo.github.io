@@ -211,7 +211,13 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 
 @media(max-width:699px){
  .wrap{padding-inline:14px}
- .search{order:3;flex-basis:100%}
+ .head{gap:12px 10px}
+ .logo{flex-basis:100%}
+ .search{flex:1 1 0;min-width:0}
+ .search input{padding-left:36px}
+ .search-icon{left:10px;width:18px;height:18px}
+ .search-btn{padding-inline:12px}
+ .cart{margin-left:0;flex:none}
  .product{grid-template-columns:1fr;gap:20px}
  .media img{height:260px}
  .footer-inner{grid-template-columns:1fr}

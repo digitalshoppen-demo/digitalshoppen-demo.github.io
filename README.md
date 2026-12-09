@@ -55,4 +55,4 @@ Mappen `kalla/` innehåller källkoden. Kör `node kalla/build.mjs .` från repo
 
 - Bakgrundsbilden i exemplet Kontraster är "House covered with snow near mountain" av Simon Berger på Unsplash, fri att använda under Unsplash-licensen. Den hämtas direkt från Unsplash när sidan visas, så den kräver internetuppkoppling.
 - Typsnittet Inter ligger inbäddat i projektet.
-- Logotypen är en cirkel i blått, orange och turkos med en vit kasse i mitten.
+- Logotypen är en cirkel i tre färger: blått, orange och turkos.
