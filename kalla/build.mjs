@@ -28,8 +28,8 @@ const ORDER = [
   ['nrv',          'namn-roll-varde','Namn, roll, värde'],
 ];
 const file = (slug, v) => `${slug}-${v}.html`;
-// Exempel som visas i en ram på 320 px bredd
-const FRAMED = new Set(['reflow', 'fokusordning', 'dragning']);
+// Exempel som visas i en ram på 320 × 256 px (som 1280 × 1024 vid 400 % zoom)
+const FRAMED = new Set(['reflow']);
 const inner = (slug, v) => `${slug}-${v}-320.html`;
 const vText = v => (v === 'problem' ? 'Problem' : 'Lösning');
 
@@ -123,14 +123,14 @@ ${APP_HEAD}
 </head>
 <body class="frame-body">
 <main class="frame-wrap">
-  <iframe id="frame" src="${inner(slug, v)}" title="Digitalshoppen, ${name}: ${vText(v).toLowerCase()}, visad i 320 pixlars bredd"></iframe>
+  <div class="frame-scale" id="scale"><iframe id="frame" src="${inner(slug, v)}" title="Digitalshoppen, ${name}: ${vText(v).toLowerCase()}, visad i 320 × 256 pixlar"></iframe></div>
 </main>
 <script>
 (function(){
-  var f=document.getElementById('frame');
-  f.addEventListener('load',function(){
-    f.focus();try{var s=f.contentDocument.querySelector('.skip');if(s)s.focus()}catch(e){}
-  });
+  /* Förstora ramen så att den fyller fönstret, som vid zoom i webbläsaren */
+  var el=document.getElementById('scale');
+  function fit(){var k=Math.max(1,Math.min((innerWidth-24)/320,(innerHeight-24)/256));el.style.transform='scale('+k+')'}
+  addEventListener('resize',fit);fit();
 })();
 </script>
 </body>
@@ -182,7 +182,6 @@ ${APP_HEAD}
       try{if(val==='auto'){localStorage.removeItem(KEY)}else{localStorage.setItem(KEY,val)}}catch(e){}
     });
   });
-  document.querySelector('.skip').focus();
 })();
 </script>
 </body>

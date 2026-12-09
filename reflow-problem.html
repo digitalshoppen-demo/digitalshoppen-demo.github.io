@@ -12,18 +12,18 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3bb02894">
+<link rel="stylesheet" href="style.css?v=ea60ed9b">
 </head>
 <body class="frame-body">
 <main class="frame-wrap">
-  <iframe id="frame" src="reflow-problem-320.html" title="Digitalshoppen, Responsivitet och reflow: problem, visad i 320 pixlars bredd"></iframe>
+  <div class="frame-scale" id="scale"><iframe id="frame" src="reflow-problem-320.html" title="Digitalshoppen, Responsivitet och reflow: problem, visad i 320 × 256 pixlar"></iframe></div>
 </main>
 <script>
 (function(){
-  var f=document.getElementById('frame');
-  f.addEventListener('load',function(){
-    f.focus();try{var s=f.contentDocument.querySelector('.skip');if(s)s.focus()}catch(e){}
-  });
+  /* Förstora ramen så att den fyller fönstret, som vid zoom i webbläsaren */
+  var el=document.getElementById('scale');
+  function fit(){var k=Math.max(1,Math.min((innerWidth-24)/320,(innerHeight-24)/256));el.style.transform='scale('+k+')'}
+  addEventListener('resize',fit);fit();
 })();
 </script>
 </body>

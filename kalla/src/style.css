@@ -150,32 +150,25 @@ body[data-ex=kontrast][data-v=problem] :is(.site-header,#crumbs,main,.site-foote
 .promo{display:flex;gap:8px}
 .promo input{flex:1;min-width:0;padding:10px;border:1px solid var(--control);border-radius:8px;background:var(--surface)}
 .fine{font-size:.9rem;color:var(--muted);margin:10px 0 0}
-/* Varurad med antal */
-.drawer-item .qty-mini{display:inline-flex;align-items:center;gap:4px}
-.drawer-item .qty-mini button{width:36px;height:36px;font-size:1.2rem;line-height:1;background:var(--surface);border:1px solid var(--control);border-radius:6px}
-.drawer-item .qty-mini span{min-width:22px;text-align:center;font-weight:600}
-/* Problem: fast bredd 480 px, rader utan radbrytning, fast höjd utan scroll */
-body[data-ex=reflow][data-v=problem] .drawer{width:480px;overflow:hidden}
-body[data-ex=reflow][data-v=problem] .drawer-items{flex:none;height:190px;overflow:hidden}
-body[data-ex=reflow][data-v=problem] .drawer-item{grid-template-columns:56px 140px 120px 64px auto;white-space:nowrap}
-body[data-ex=reflow][data-v=problem] .drawer-item img{width:56px;height:56px}
-body[data-ex=reflow][data-v=problem] .drawer-item .item-side{display:contents}
-body[data-ex=reflow][data-v=problem] .drawer-head h2{white-space:nowrap}
-body[data-ex=reflow][data-v=problem] .login-box .btns,body[data-ex=reflow][data-v=problem] .promo{flex-wrap:nowrap;width:300px}
-body[data-ex=reflow][data-v=problem] .summary>*{width:300px}
-/* Lösning: anpassar sig till skärmen och scrollar */
-body[data-ex=reflow][data-v=losning] .drawer{width:min(480px,100%);overflow-y:auto}
-body[data-ex=reflow][data-v=losning] .drawer-item{grid-template-columns:56px 1fr;align-items:start}
-body[data-ex=reflow][data-v=losning] .drawer-item img{width:56px;height:56px}
-body[data-ex=reflow][data-v=losning] .item-side{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 12px}
+/* Problem: dialogen har fast höjd och varulistan får bara det utrymme som blir över */
+.drawer{width:min(480px,100%)}
+body[data-ex=reflow][data-v=problem] .drawer{overflow:hidden}
+body[data-ex=reflow][data-v=problem] .drawer>*{flex:none}
+body[data-ex=reflow][data-v=problem] .drawer>.drawer-items{flex:1 1 0;min-height:0;overflow:hidden}
+/* Lösning: varorna först och hela dialogen scrollar */
+body[data-ex=reflow][data-v=losning] .drawer{overflow-y:auto}
 @media(max-width:480px){
- body[data-ex=reflow][data-v=losning] .login-box .btns>*{flex:1 1 100%}
+ .drawer-item{grid-template-columns:56px 1fr}
+ .drawer-item img{width:56px;height:56px}
+ .item-side{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center;gap:12px}
+ .login-box .btns>*{flex:1 1 100%}
 }
 
 /* Ram som visar sidan i 320 pixlars bredd */
-.frame-body{margin:0;background:#2b2b2b;min-height:100vh}
-.frame-wrap{display:flex;justify-content:center;padding:0}
-.frame-wrap iframe{width:320px;height:100vh;border:0;background:#fff;box-shadow:0 0 0 1px #000,0 10px 40px #000a}
+.frame-body{margin:0;background:#2b2b2b;height:100vh;overflow:hidden}
+.frame-wrap{height:100vh;display:grid;place-items:center}
+.frame-scale{width:320px;height:256px;transform-origin:center center}
+.frame-scale iframe{display:block;width:320px;height:256px;border:0;background:#fff;box-shadow:0 0 0 1px #000,0 6px 20px #000a}
 
 /* 2.4.3 Fokusordning: dialog */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:grid;place-items:center;padding:16px}

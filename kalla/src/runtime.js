@@ -10,11 +10,4 @@
   $('#cart').addEventListener('click',()=>{if(ctx&&ctx.onCart)ctx.onCart()});
   const sw=$('#switchBtn');
   if(sw) sw.addEventListener('click',()=>{(window.top||window).location.href=sw.dataset.href});
-  /* Fokus på "Hoppa till huvudinnehåll" när sidan laddats */
-  $('.skip').focus();
-  /* I ramen på 320 px: när ramen får fokus hamnar det på skip-länken */
-  if(window.top!==window){
-    let first=true;
-    window.addEventListener('focus',()=>{if(first){first=false;if(document.activeElement===document.body)$('.skip').focus()}});
-  }
 })();

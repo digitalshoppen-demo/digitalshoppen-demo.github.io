@@ -12,19 +12,108 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3bb02894">
+<link rel="stylesheet" href="style.css?v=ea60ed9b">
 </head>
-<body class="frame-body">
-<main class="frame-wrap">
-  <iframe id="frame" src="dragrorelser-problem-320.html" title="Digitalshoppen, Dragrörelser: problem, visad i 320 pixlars bredd"></iframe>
+<body data-ex="dragning" data-v="problem">
+<div class="demo-bar">
+  <div class="wrap demo-inner"><p class="demo-title"><span>Dragrörelser:</span> <span class="badge problem">Problem</span></p></div>
+</div>
+<div class="skip-wrap"><a class="skip" href="#main">Hoppa till huvudinnehåll</a></div>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="logo" href="index.html"><svg class="logo-mark " aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="lg-a" d="M16 2a14 14 0 0 0 0 28Z"/><path class="lg-b" d="M16 2a14 14 0 0 1 14 14H16Z"/><path class="lg-c" d="M30 16a14 14 0 0 1-14 14V16Z"/></svg>Digitalshoppen</a>
+    <form class="search" role="search" aria-label="Sök på webbplatsen" id="searchForm">
+      <label class="sr" for="search">Sök produkter</label>
+      <div class="search-field"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="search" type="search" placeholder="Sök produkter" autocomplete="off"></div>
+      <button type="submit" class="search-btn">Sök</button>
+    </form>
+    <button type="button" class="cart" id="cart" aria-label="Varukorg, 0 produkter"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" id="cartCount">0</span></button>
+  </div>
+  <nav class="wrap nav" aria-label="Huvudmeny">
+    <ul role="list"><li><a href="#">Nyheter</a></li><li><a href="#">Produkter</a></li><li><a href="#">Erbjudanden</a></li><li><a href="#">Kundservice</a></li></ul>
+  </nav>
+</header>
+
+<nav class="wrap crumbs" id="crumbs" aria-label="Länkstig"><ol><li><a href="#">Start</a></li><li><a href="#">Kläder</a></li><li aria-current="page">Jackor</li></ol></nav>
+
+<main id="main" class="wrap" tabindex="-1">
+<article class="product" aria-labelledby="productTitle">
+    <div class="media"><img src="assets/jacket1.webp" alt="Turkos vårjacka med hög krage, dragkedja hela vägen och resår vid ärmsluten."></div>
+    <div>
+      <h1 id="productTitle">Vårjacka Lagun</h1>
+      <p class="price-row"><span class="label">Pris:</span><span class="price">799 kr</span></p>
+      <p>Lätt och vindtät vårjacka med hög krage och två fickor med dragkedja.</p>
+      <div class="field"><label for="size">Storlek</label><select id="size"><option value="">Välj storlek</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div>
+      <div class="buy"><button type="button" class="primary">Lägg i varukorgen</button><button type="button" class="icon-btn" aria-label="Lägg till i önskelistan"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.2 0 5.3 3.1 4 6.4-2 4.7-9 9.1-9 9.1Z"/></svg></button></div>
+      <p class="stock"><span class="dot" aria-hidden="true"></span><span>I lager. Leverans 2–4 vardagar.</span></p>
+    </div>
+  </article>
+      <section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>
+        <div class="slider"><ul class="track" role="list"><li class="card">
+    <img src="assets/jacket2.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Rost</a></h3>
+    <p><span class="label">Pris:</span> 899 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket3.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Natt</a></h3>
+    <p><span class="label">Pris:</span> 999 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket4.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Gräs</a></h3>
+    <p><span class="label">Pris:</span> 849 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket5.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Ljung</a></h3>
+    <p><span class="label">Pris:</span> 949 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket6.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Senap</a></h3>
+    <p><span class="label">Pris:</span> 899 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket7.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Lingon</a></h3>
+    <p><span class="label">Pris:</span> 1 099 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket8.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Grafit</a></h3>
+    <p><span class="label">Pris:</span> 1 199 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket9.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Vinbär</a></h3>
+    <p><span class="label">Pris:</span> 1 049 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket10.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Himmel</a></h3>
+    <p><span class="label">Pris:</span> 949 kr</p>
+    
+  </li><li class="card">
+    <img src="assets/jacket11.webp" alt="">
+    <h3 class="card-title"><a href="#">Vårjacka Sand</a></h3>
+    <p><span class="label">Pris:</span> 1 299 kr</p>
+    
+  </li></ul></div></section>
 </main>
-<script>
-(function(){
-  var f=document.getElementById('frame');
-  f.addEventListener('load',function(){
-    f.focus();try{var s=f.contentDocument.querySelector('.skip');if(s)s.focus()}catch(e){}
-  });
-})();
-</script>
+
+<div id="overlays"></div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p><svg class="logo-mark footer-logo" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="lg-a" d="M16 2a14 14 0 0 0 0 28Z"/><path class="lg-b" d="M16 2a14 14 0 0 1 14 14H16Z"/><path class="lg-c" d="M30 16a14 14 0 0 1-14 14V16Z"/></svg></div>
+    <div><h2>Kontakta oss</h2><ul class="footer-links" role="list"><li><a href="#">Kundservice</a></li><li><a href="#">Leverans och retur</a></li><li><a href="#">Köpvillkor</a></li><li><a href="#">Tillgänglighetsredogörelse</a></li></ul></div></div>
+</footer>
+
+<div class="switch-band">
+  <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="dragrorelser-losning.html" aria-label="Visa lösning: Dragrörelser"><span class="switch-text"><span class="switch-top">Visa lösning</span> <span class="switch-name">Dragrörelser</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
+</div>
+
+<script src="app.js?v=7f779197"></script>
 </body>
 </html>

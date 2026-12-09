@@ -34,9 +34,9 @@ Sidan kan installeras som app och öppnas då utan adressfält:
 - från lösningen till nästa exempels problem
 - från det sista exemplet tillbaka till det första
 
-När en sida laddas får länken "Hoppa till huvudinnehåll" fokus.
+Länken "Hoppa till huvudinnehåll" är dold tills den får fokus. Första Tab på en ny sida landar på den.
 
-Exemplen Responsivitet och reflow, Fokusordning och Dragrörelser visas i en ram som är 320 pixlar bred, för att efterlikna en liten skärm, eller 1280 pixlar vid 400 procents zoom, även på en dator. Själva sidan i ramen heter till exempel `reflow-problem-320.html`.
+Exemplet Responsivitet och reflow visas i en ram på 320 × 256 pixlar, samma storlek som 1280 × 1024 vid 400 procents zoom. Ramen förstoras för att fylla fönstret. Själva sidan i ramen heter till exempel `reflow-problem-320.html`.
 
 ## Filer
 
