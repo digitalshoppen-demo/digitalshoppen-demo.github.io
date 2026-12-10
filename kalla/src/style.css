@@ -291,7 +291,7 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .drawer-block{padding:14px 16px;border-bottom:1px solid var(--line)}
 .drawer-items{list-style:none;margin:0;padding:0 16px}
 .drawer-item{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.drawer-item img{width:60px;height:60px;object-fit:contain;background:var(--imgbg);border-radius:8px}
+.drawer-item img{width:60px;height:60px;object-fit:cover;background:var(--imgbg);border-radius:8px}
 .drawer-item h3{font-size:1rem;margin:0 0 2px}
 .drawer-item p{margin:0}
 .item-side{display:flex;gap:10px;align-items:center;justify-content:flex-end}

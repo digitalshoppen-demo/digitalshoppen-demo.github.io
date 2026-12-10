@@ -160,7 +160,7 @@ const EXAMPLES=[
     </div>`;},
   init(v){
     const ok=v==='losning';
-    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Dricksglas Klar',img:'tumbler',price:49,qty:4}];
+    const cart=[{name:'Mjölk Mellan',img:'https://images.unsplash.com/photo-1576186726115-4d51596775d1?w=160&h=160&fit=crop&q=70',price:18.90,qty:2},{name:'Surdegsbröd',img:'https://images.unsplash.com/photo-1616841888027-89693dec0827?w=160&h=160&fit=crop&q=70',price:49,qty:1},{name:'Kvisttomater',img:'https://images.unsplash.com/photo-1587411768515-eeac0647deed?w=160&h=160&fit=crop&q=70',price:34.90,qty:1},{name:'Ägg Frigående',img:'https://images.unsplash.com/photo-1650458951873-fa83dc52da70?w=160&h=160&fit=crop&q=70',price:52.90,qty:1},{name:'Bananer Eko',img:'https://images.unsplash.com/photo-1587132137056-bfbf0166836e?w=160&h=160&fit=crop&q=70',price:27.90,qty:1}];
     const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
     const timeBtn=$('#chooseTime'),pickBtn=$('#pickup'),times=$('#timeList'),choice=$('#deliveryChoice');
     const outside=['.demo-bar','.skip-wrap','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
@@ -169,7 +169,7 @@ const EXAMPLES=[
       const count=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0),ship=pickBtn.getAttribute('aria-pressed')==='true'||sub>=299?0:49;
       setCart(count);
       $('#drawerTitle').textContent=`Din varukorg (${count})`;
-      list.innerHTML=cart.map((i,ix)=>`<li class="drawer-item"><img src="assets/${i.img}.webp" alt="">
+      list.innerHTML=cart.map((i,ix)=>`<li class="drawer-item"><img src="${i.img.startsWith('http')?i.img:`assets/${i.img}.webp`}" alt="">
         <div class="item-info"><h3>${i.name}</h3><p>Antal: ${i.qty}</p></div>
         <div class="item-side"><span class="item-price">${kr(i.qty*i.price)}</span><button type="button" class="secondary" data-remove="${ix}">Ta bort<span class="sr"> ${i.name}</span></button></div></li>`).join('')||'<li class="drawer-empty">Varukorgen är tom.</li>';
       $('#subTotal').textContent=kr(sub);$('#shipCost').textContent=kr(ship);$('#grandTotal').textContent='Totalt '+kr(sub+ship);
@@ -183,8 +183,10 @@ const EXAMPLES=[
     pickBtn.addEventListener('click',()=>{pickBtn.setAttribute('aria-pressed','true');times.hidden=true;timeBtn.setAttribute('aria-expanded','false');choice.textContent='Hämtas i butiken på Drottninggatan, fri frakt.';render()});
     list.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const it=cart.splice(+b.dataset.remove,1)[0];render();say(`${it.name} har tagits bort.`);if(ok)timeBtn.focus()});
     $('#drawerContinue').addEventListener('click',close);
+    backdrop.addEventListener('click',close);
+    /* Problem: Escape stänger dialogen så att demon kan gå vidare, men fokus flyttas inte tillbaka */
+    if(!ok) document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){e.preventDefault();close()}});
     if(ok){
-      backdrop.addEventListener('click',close);
       drawer.addEventListener('keydown',e=>{
         if(e.key==='Escape'){e.preventDefault();close();return}
         if(e.key==='Tab'){const f=$$('button,input,a[href]',drawer).filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];
