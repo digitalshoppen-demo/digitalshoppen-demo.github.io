@@ -274,3 +274,36 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .ex-links,.ex-move{display:flex;flex-wrap:wrap;gap:8px}
 .ex-move button{min-height:44px}
 .ex-tools{margin-top:14px}
+
+
+.delivery-btns{display:flex;flex-wrap:wrap;gap:10px}
+.delivery-btns button{font-weight:600}
+.delivery-btns button[aria-pressed=true],.delivery-btns button[aria-expanded=true]{background:var(--brand);color:var(--brandText);border-color:var(--brand)}
+.drawer .times{margin-top:10px}
+.delivery-choice{margin:10px 0 0;font-weight:600}
+.delivery-choice:empty{display:none}
+
+/* 2.4.3 Fokusordning: varukorg i sidomodal */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(5,27,86,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(480px,100%);overflow-y:auto;background:var(--surface);box-shadow:-8px 0 30px #0004;display:flex;flex-direction:column}
+.drawer-head{padding:16px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:1.3rem}
+.drawer-block{padding:14px 16px;border-bottom:1px solid var(--line)}
+.drawer-items{list-style:none;margin:0;padding:0 16px}
+.drawer-item{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.drawer-item img{width:60px;height:60px;object-fit:contain;background:var(--imgbg);border-radius:8px}
+.drawer-item h3{font-size:1rem;margin:0 0 2px}
+.drawer-item p{margin:0}
+.item-side{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.item-price{font-weight:700;white-space:nowrap}
+.drawer-empty{padding:14px 0}
+.totals{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 8px}
+.totals dd{margin:0;text-align:right}
+.total-heading{font-size:1.25rem;margin:6px 0 12px}
+.checkout{display:flex;flex-wrap:wrap;gap:10px}
+.checkout>*{flex:1 1 140px}
+@media(max-width:480px){
+ .drawer-item{grid-template-columns:56px 1fr}
+ .drawer-item img{width:56px;height:56px}
+ .item-side{grid-column:2;justify-content:flex-start}
+}

@@ -134,34 +134,64 @@ const EXAMPLES=[
   crumbs:['Start','Mat','Frukt'],
   main(){return `${product({imgKey:'apples',alt:'Röda och gröna äpplen i en brun papperspåse.',title:'Äpplen Skördemix',price:'32,95 kr per kilo',
       desc:'Svenska äpplen i blandade sorter, säljs per kilo.',
-      fields:`<div class="field">${stepper('qty-apple')}</div><div class="field"><button type="button" id="openTime" class="secondary">Välj leveranstid</button></div>`,
-      buy:`<button type="button" class="primary">Lägg i varukorgen</button>${wishBtn()}`})}
+      fields:`<div class="field">${stepper('qty-apple')}</div>`,
+      buy:`<button type="button" class="primary" id="addApple">Lägg i varukorgen</button>${wishBtn()}`})}
+    <div id="cartStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
     ${similar([{img:'apples',name:'Päron Gyllen',price:'39,95 kr'},{img:'apples',name:'Äpplen Syrliga',price:'29,95 kr'},{img:'apples',name:'Fruktkorg Kontor',price:'249 kr'}])}`;},
-  overlay(){return `<div id="modal" class="modal" hidden>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="dialog-head"><h2 id="modalTitle">Välj leveranstid</h2>
-          <button type="button" id="closeTime" class="icon-btn" aria-label="Stäng">${ICON.close}</button></div>
-        <p>Välj en tillgänglig tid.</p>
-        <div class="times"><button type="button" class="secondary time" data-time="09.00–11.00">09.00–11.00</button><button type="button" class="secondary time" data-time="13.00–15.00">13.00–15.00</button><button type="button" class="secondary time" data-time="17.00–19.00">17.00–19.00</button></div>
-      </div></div>`;},
+  overlay(){return `<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2></div>
+      <div class="drawer-block">
+        <p class="label-block" id="deliveryLbl">Leverans</p>
+        <div class="delivery-btns" role="group" aria-labelledby="deliveryLbl">
+          <button type="button" class="secondary" id="chooseTime" aria-expanded="false" aria-controls="timeList">Välj leveranstid</button>
+          <button type="button" class="secondary" id="pickup" aria-pressed="false">Hämta i butik</button>
+        </div>
+        <div class="times" id="timeList" hidden>${['09.00–11.00','13.00–15.00','17.00–19.00'].map(t=>`<button type="button" class="secondary time" data-time="${t}">${t}</button>`).join('')}</div>
+        <p id="deliveryChoice" class="delivery-choice"></p>
+      </div>
+      <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
+      <div class="drawer-block summary">
+        <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
+        <h3 class="total-heading" id="grandTotal"></h3>
+        <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
+      </div>
+    </div>`;},
   init(v){
-    const openBtn=$('#openTime'),modal=$('#modal'),closeBtn=$('#closeTime'),times=$$('.time',modal);
-    const outside=['.demo-bar','.site-header','#crumbs','main','.site-footer','.switch-row'].map(s=>$(s));
-    const choose=e=>{openBtn.textContent='Leveranstid: '+e.currentTarget.dataset.time;closeModal()};
-    function openModal(){modal.hidden=false;if(v==='losning'){outside.forEach(el=>el.inert=true);times[0].focus()}}
-    function closeModal(){modal.hidden=true;if(v==='losning'){outside.forEach(el=>el.inert=false);openBtn.focus()}}
-    openBtn.addEventListener('click',openModal);
-    closeBtn.addEventListener('click',closeModal);
-    times.forEach(b=>b.addEventListener('click',choose));
-    if(v==='losning'){
-      modal.addEventListener('keydown',e=>{
-        if(e.key==='Escape'){e.preventDefault();closeModal();return}
-        if(e.key==='Tab'){const c=[closeBtn,...times],first=c[0],last=c[c.length-1];
-          if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-          else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+    const ok=v==='losning';
+    const cart=[{name:'Päron Gyllen',img:'apples',price:39.95,qty:1},{name:'Fruktkorg Kontor',img:'apples',price:249,qty:1}];
+    const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
+    const timeBtn=$('#chooseTime'),pickBtn=$('#pickup'),times=$('#timeList'),choice=$('#deliveryChoice');
+    const outside=['.demo-bar','.skip-wrap','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
+    const kr=n=>n.toLocaleString('sv-SE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' kr';
+    function render(){
+      const count=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0),ship=pickBtn.getAttribute('aria-pressed')==='true'||sub>=299?0:49;
+      setCart(count);
+      $('#drawerTitle').textContent=`Din varukorg (${count})`;
+      list.innerHTML=cart.map((i,ix)=>`<li class="drawer-item"><img src="assets/${i.img}.webp" alt="">
+        <div class="item-info"><h3>${i.name}</h3><p>Antal: ${i.qty}</p></div>
+        <div class="item-side"><span class="item-price">${kr(i.qty*i.price)}</span><button type="button" class="secondary" data-remove="${ix}">Ta bort<span class="sr"> ${i.name}</span></button></div></li>`).join('')||'<li class="drawer-empty">Varukorgen är tom.</li>';
+      $('#subTotal').textContent=kr(sub);$('#shipCost').textContent=kr(ship);$('#grandTotal').textContent='Totalt '+kr(sub+ship);
+    }
+    function say(t){status.textContent='';setTimeout(()=>{status.textContent=t},150)}
+    $('#addApple').addEventListener('click',()=>{const q=parseInt($('#qty-apple').value,10)||1;const f=cart.find(i=>i.name==='Äpplen Skördemix');if(f)f.qty+=q;else cart.unshift({name:'Äpplen Skördemix',img:'apples',price:32.95,qty:q});render();say(`Äpplen Skördemix, ${q} kilo, har lagts i varukorgen.`)});
+    function open(){backdrop.hidden=false;drawer.hidden=false;if(ok){outside.forEach(e=>e.inert=true);timeBtn.focus()}}
+    function close(){backdrop.hidden=true;drawer.hidden=true;if(ok){outside.forEach(e=>e.inert=false);cartBtn.focus()}}
+    timeBtn.addEventListener('click',()=>{const show=times.hidden;times.hidden=!show;timeBtn.setAttribute('aria-expanded',String(show));pickBtn.setAttribute('aria-pressed','false')});
+    $$('.time',times).forEach(b=>b.addEventListener('click',()=>{choice.textContent='Hemleverans '+b.dataset.time+'.';times.hidden=true;timeBtn.setAttribute('aria-expanded','false');timeBtn.focus();render()}));
+    pickBtn.addEventListener('click',()=>{pickBtn.setAttribute('aria-pressed','true');times.hidden=true;timeBtn.setAttribute('aria-expanded','false');choice.textContent='Hämtas i butiken på Drottninggatan, fri frakt.';render()});
+    list.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const it=cart.splice(+b.dataset.remove,1)[0];render();say(`${it.name} har tagits bort.`);if(ok)timeBtn.focus()});
+    $('#drawerContinue').addEventListener('click',close);
+    if(ok){
+      backdrop.addEventListener('click',close);
+      drawer.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){e.preventDefault();close();return}
+        if(e.key==='Tab'){const f=$$('button,input,a[href]',drawer).filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];
+          if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
       });
     }
-    return {cleanup(){outside.forEach(el=>el.inert=false)}};
+    render();
+    return {onCart:open,cleanup(){outside.forEach(e=>e.inert=false)}};
   }},
 
 /* 4 */ {id:'dragning',

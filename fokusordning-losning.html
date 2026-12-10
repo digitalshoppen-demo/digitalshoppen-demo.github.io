@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=0a3419ed">
+<link rel="stylesheet" href="style.css?v=03218684">
 </head>
 <body data-ex="fokusordning" data-v="losning" data-slug="fokusordning">
 <div class="demo-bar">
@@ -51,11 +51,12 @@
       <input id="qty-apple" inputmode="numeric" value="1" autocomplete="off">
       <button type="button" class="step-plus" aria-label="Öka antal" aria-controls="qty-apple">+</button>
     </div>
-  </div></div><div class="field"><button type="button" id="openTime" class="secondary">Välj leveranstid</button></div>
-      <div class="buy"><button type="button" class="primary">Lägg i varukorgen</button><button type="button" class="icon-btn" aria-label="Lägg till i önskelistan"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.2 0 5.3 3.1 4 6.4-2 4.7-9 9.1-9 9.1Z"/></svg></button></div>
+  </div></div>
+      <div class="buy"><button type="button" class="primary" id="addApple">Lägg i varukorgen</button><button type="button" class="icon-btn" aria-label="Lägg till i önskelistan"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.2 0 5.3 3.1 4 6.4-2 4.7-9 9.1-9 9.1Z"/></svg></button></div>
       <p class="stock"><span class="dot" aria-hidden="true"></span><span>I lager. Leverans 2–4 vardagar.</span></p>
     </div>
   </article>
+    <div id="cartStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
     <section class="section"><h2 id="similarH">Liknande produkter</h2><ul class="cards" role="list"><li class="card">
     <img src="assets/apples.webp" alt="">
     <h3 class="card-title"><a href="#">Päron Gyllen</a></h3>
@@ -74,13 +75,25 @@
   </li></ul></section>
 </main>
 
-<div id="overlays"><div id="modal" class="modal" hidden>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="dialog-head"><h2 id="modalTitle">Välj leveranstid</h2>
-          <button type="button" id="closeTime" class="icon-btn" aria-label="Stäng"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <p>Välj en tillgänglig tid.</p>
-        <div class="times"><button type="button" class="secondary time" data-time="09.00–11.00">09.00–11.00</button><button type="button" class="secondary time" data-time="13.00–15.00">13.00–15.00</button><button type="button" class="secondary time" data-time="17.00–19.00">17.00–19.00</button></div>
-      </div></div></div>
+<div id="overlays"><div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2></div>
+      <div class="drawer-block">
+        <p class="label-block" id="deliveryLbl">Leverans</p>
+        <div class="delivery-btns" role="group" aria-labelledby="deliveryLbl">
+          <button type="button" class="secondary" id="chooseTime" aria-expanded="false" aria-controls="timeList">Välj leveranstid</button>
+          <button type="button" class="secondary" id="pickup" aria-pressed="false">Hämta i butik</button>
+        </div>
+        <div class="times" id="timeList" hidden><button type="button" class="secondary time" data-time="09.00–11.00">09.00–11.00</button><button type="button" class="secondary time" data-time="13.00–15.00">13.00–15.00</button><button type="button" class="secondary time" data-time="17.00–19.00">17.00–19.00</button></div>
+        <p id="deliveryChoice" class="delivery-choice"></p>
+      </div>
+      <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
+      <div class="drawer-block summary">
+        <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
+        <h3 class="total-heading" id="grandTotal"></h3>
+        <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
+      </div>
+    </div></div>
 
 <footer class="site-footer">
   <div class="wrap footer-inner"><div><h2>Digitalshoppen</h2><p>En påhittad e-handel för demonstration av tillgänglighet.</p><svg class="logo-mark footer-logo" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="lg-a" d="M16 2a14 14 0 0 0 0 28Z"/><path class="lg-b" d="M16 2a14 14 0 0 1 14 14H16Z"/><path class="lg-c" d="M30 16a14 14 0 0 1-14 14V16Z"/></svg></div>
@@ -91,6 +104,6 @@
   <div class="wrap switch-row"><button type="button" class="switch" id="switchBtn" data-href="dragrorelser-problem.html" aria-label="Nästa exempel: Dragrörelser"><span class="switch-text"><span class="switch-top">Nästa exempel</span> <span class="switch-name">Dragrörelser</span></span><span class="switch-arrow" aria-hidden="true">→</span></button></div>
 </div>
 
-<script src="app.js?v=56714440"></script>
+<script src="app.js?v=7fabce99"></script>
 </body>
 </html>
