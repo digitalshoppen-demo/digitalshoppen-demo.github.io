@@ -145,9 +145,9 @@ const EXAMPLES=[
         <p class="label-block" id="deliveryLbl">Välj leveranssätt</p>
         <div class="delivery-btns" role="group" aria-labelledby="deliveryLbl">
           <button type="button" class="secondary" id="chooseTime" aria-expanded="false" aria-controls="timeList">Hemleverans</button>
+          <div class="times" id="timeList" hidden>${['09.00–11.00','13.00–15.00','17.00–19.00'].map(t=>`<button type="button" class="secondary time" data-time="${t}">${t}</button>`).join('')}</div>
           <button type="button" class="secondary" id="pickup" aria-pressed="false">Hämta i butik</button>
         </div>
-        <div class="times" id="timeList" hidden>${['09.00–11.00','13.00–15.00','17.00–19.00'].map(t=>`<button type="button" class="secondary time" data-time="${t}">${t}</button>`).join('')}</div>
         <p id="deliveryChoice" class="delivery-choice"></p>
       </div>
       <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
@@ -159,7 +159,7 @@ const EXAMPLES=[
     </div>`;},
   init(v){
     const ok=v==='losning';
-    const cart=[{name:'Päron Gyllen',img:'apples',price:39.95,qty:1},{name:'Äpplen Syrliga',img:'apples',price:29.95,qty:2},{name:'Fruktkorg Kontor',img:'apples',price:249,qty:1},{name:'Äppelmust Gården',img:'apples',price:34.90,qty:3}];
+    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Hörlurar Lätt',img:'headphones2',price:799,qty:1},{name:'USB-C-kabel Grön',img:'cable2',price:169,qty:2},{name:'Dricksglas Klar',img:'tumbler',price:49,qty:4}];
     const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
     const timeBtn=$('#chooseTime'),pickBtn=$('#pickup'),times=$('#timeList'),choice=$('#deliveryChoice');
     const outside=['.demo-bar','.skip-wrap','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));

@@ -276,10 +276,10 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .ex-tools{margin-top:14px}
 
 
-.delivery-btns{display:flex;flex-wrap:wrap;gap:10px}
+.delivery-btns{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .delivery-btns button{font-weight:600}
 .delivery-btns button[aria-pressed=true],.delivery-btns button[aria-expanded=true]{background:var(--brand);color:var(--brandText);border-color:var(--brand)}
-.drawer .times{margin-top:10px}
+.drawer .times{margin:0 0 4px 16px;padding-left:12px;border-left:3px solid var(--line)}
 .delivery-choice{margin:10px 0 0;font-weight:600}
 .delivery-choice:empty{display:none}
 
