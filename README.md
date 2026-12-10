@@ -11,7 +11,7 @@ Sidan finns på https://digitalshoppen-demo.github.io/
 | Exempel | Problem | Lösning |
 |---|---|---|
 | Kontraster | kontraster-problem.html | kontraster-losning.html |
-| Responsivitet och reflow | reflow-problem.html | reflow-losning.html |
+| Responsivitet/Reflow | reflow-problem.html | reflow-losning.html |
 | Fokusordning | fokusordning-problem.html | fokusordning-losning.html |
 | Dragrörelser | dragrorelser-problem.html | dragrorelser-losning.html |
 | Rubriker | rubriker-problem.html | rubriker-losning.html |
@@ -36,7 +36,7 @@ Sidan kan installeras som app och öppnas då utan adressfält:
 
 Länken "Hoppa till huvudinnehåll" är dold tills den får fokus. Första Tab på en ny sida landar på den.
 
-Exemplet Responsivitet och reflow är en vanlig sida. Lägg en vara i varukorgen, öppna varukorgen och zooma med webbläsarens egen zoom (Ctrl och plus, eller Cmd och plus på Mac). I problemversionen försvinner varorna från ungefär 200 procent. På en mobil syns felet direkt. Återställ zoomen med Ctrl och 0 innan du går vidare till nästa exempel.
+Exemplet Responsivitet/Reflow är en fiktiv tillgänglighetssida för Digitalshoppen. Zooma med webbläsarens egen zoom (Ctrl och plus, eller Cmd och plus på Mac). I problemversionen har innehållet fasta bredder, så från ungefär 150 procent måste man scrolla i sidled, och vid 300 procent klipps kontaktuppgifterna. På en mobil syns felet direkt. Återställ zoomen med Ctrl och 0 innan du går vidare till nästa exempel.
 
 ## Filer
 

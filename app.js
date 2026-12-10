@@ -83,79 +83,52 @@ const EXAMPLES=[
     ${similar([{img:'boots',name:'Känga Snö',price:'999 kr'},{img:'boots',name:'Vinterboots Is',price:'1 149 kr'},{img:'boots',name:'Känga Skare',price:'1 399 kr'}])}`}},
 
 /* 2 */ {id:'reflow',
-  crumbs:['Start','Apotek','Hudvård'],
-  main(){return `${product({imgKey:'cream',alt:'Vit tub och burk med oparfymerad hudkräm.',title:'Hudkräm Mild',price:'129 kr',
-      desc:'Oparfymerad och återfuktande hudkräm för torr hud, 200 milliliter.',
-      buy:`${stepper('qty-cream')}<button type="button" class="primary" id="addCream">Lägg i varukorgen</button>${wishBtn()}`})}
-    <div id="cartStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
-    <section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>
-      <ul class="cards" role="list">${[['bandages','Plåster Mix','59 kr',59],['cream','Handkräm Mjuk','89 kr',89],['bandages','Skavsårsplåster','79 kr',79]].map(([i,n,p,pr])=>`<li class="card">
-        ${img(i)}<h3 class="card-title"><a href="#">${n}</a></h3><p><span class="label">Pris:</span> ${p}</p>
-        <button type="button" class="secondary card-buy" data-name="${n}" data-img="${i}" data-price="${pr}">Lägg i varukorgen<span class="sr">, ${n}</span></button></li>`).join('')}</ul>
-    </section>`;},
-  overlay(v){const P=v==='problem';return `<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-      <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2>
-        <button type="button" class="icon-btn" id="drawerClose" aria-label="Stäng varukorgen">${ICON.close}</button></div>
-${P?`      <div class="drawer-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
-        <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div>
-      <div class="drawer-block shipping"><p id="shipText"></p></div>
-      <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
-      <div class="drawer-block summary">
-        <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
-        <h3 class="total-heading" id="grandTotal"></h3>
-        <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
-        <p class="fine">Säker betalning med kort, Swish eller faktura.</p>
+  crumbs:['Start','Kundtjänst','Tillgänglighet'],
+  main(){return `<div class="a11y-layout">
+    <article class="a11y-content" aria-labelledby="a11yH1">
+      <h1 id="a11yH1">Tillgänglighet</h1>
+      <p class="lead">Vi vill att alla ska kunna handla hos Digitalshoppen, oavsett hur du använder webbplatsen. Här beskriver vi hur tillgänglig tjänsten är, vilka brister vi känner till och hur du når oss om något inte fungerar.</p>
+      <p>Tjänsten består av fyra delar:</p>
+      <ul class="arrow-list">
+        <li>Sökning och navigering, där du hittar produkter via menyn, sökfältet och kategorisidorna.</li>
+        <li>Produktsidor, med bilder, beskrivningar, storlekar och priser.</li>
+        <li>Varukorg och kassa, där du väljer leverans och betalar.</li>
+        <li>Mitt konto, med dina ordrar, returer och sparade adresser.</li>
+      </ul>
+      <h2 id="howH">Hur tillgängliga är vi?</h2>
+      <p>Vårt mål är att webbplatsen ska uppfylla kraven i WCAG 2.1 på nivå AA och den europeiska standarden EN 301 549. Det är också de krav som gäller för e-handel enligt lagen om vissa produkters och tjänsters tillgänglighet.</p>
+      <p>Tillgänglighet ingår i hela vårt arbete. Vi utgår från en gemensam designbas, testar nya funktioner med tangentbord och skärmläsare innan de publiceras, och låter en extern granskare gå igenom webbplatsen en gång per år.</p>
+      <h2 id="issuesH">Kända brister och pågående förbättringar</h2>
+      <p>Vi känner till följande brister och arbetar med att åtgärda dem:</p>
+      <ul class="issue-list">
+        <li><strong>Färgkontrast.</strong> Vissa kampanjbilder har text med för låg kontrast mot bakgrunden.</li>
+        <li><strong>Bilder och film.</strong> Några äldre produktbilder saknar textalternativ, och vissa filmer saknar undertexter.</li>
+        <li><strong>Länkar och knappar.</strong> En del länkar har texter som inte går att förstå utan sitt sammanhang.</li>
+        <li><strong>E-post.</strong> Orderbekräftelser och nyhetsbrev är inte helt anpassade för skärmläsare.</li>
+        <li><strong>Text som bild.</strong> Viss kampanjtext visas som bild och kan inte förstoras utan att bli suddig.</li>
+        <li><strong>Tangentbord i kassan.</strong> Valet av leveranstid går inte att göra med enbart tangentbord.</li>
+      </ul>
+      <h2 id="contactH">Kontakta oss om tillgänglighet</h2>
+      <div class="contact-box">
+        <p>Om du stöter på något som inte fungerar, eller behöver innehåll i ett annat format, vill vi gärna höra av dig.</p>
+        <dl class="contact-list">
+          <dt>E-post</dt><dd><a href="#">tillganglighet@digitalshoppen.example</a></dd>
+          <dt>Telefon</dt><dd>08-123 456 78, vardagar 9–17</dd>
+          <dt>Svarstid</dt><dd>Vi svarar inom två arbetsdagar.</dd>
+        </dl>
       </div>
-`:`      <ul class="drawer-items" id="drawerItems" role="list" aria-label="Produkter i varukorgen"></ul>
-      <div class="drawer-block summary">
-        <div class="field" style="margin-top:0"><label for="promo">Rabattkod</label>
-          <div class="promo"><input id="promo" autocomplete="off"><button type="button" class="secondary">Använd</button></div></div>
-        <dl class="totals"><dt>Delsumma</dt><dd id="subTotal"></dd><dt>Frakt</dt><dd id="shipCost"></dd></dl>
-        <h3 class="total-heading" id="grandTotal"></h3>
-        <div class="checkout"><button type="button" class="primary">Till kassan</button><button type="button" class="secondary" id="drawerContinue">Fortsätt handla</button></div>
-        <p class="fine">Säker betalning med kort, Swish eller faktura.</p>
-      </div>
-      <div class="drawer-block shipping"><p id="shipText"></p></div>
-      <div class="drawer-block login-box"><p>Logga in för att se dina bonuspoäng, sparade adresser och tidigare köp.</p>
-        <div class="btns"><button type="button" class="primary">Logga in</button><button type="button" class="secondary">Bli medlem</button></div></div>
-`}
-    </div>`;},
-  init(){
-    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Skavsårsplåster',img:'bandages',price:79,qty:2},{name:'Läppbalsam Ren',img:'cream',price:39,qty:1},{name:'Sårtvätt Steril',img:'bandages',price:69,qty:1}];
-    const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
-    const outside=['.demo-bar','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
-    const kr=n=>n.toLocaleString('sv-SE')+' kr';
-    function render(){
-      const count=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0),ship=sub>=299||sub===0?0:49;
-      setCart(count);
-      $('#drawerTitle').textContent=`Din varukorg (${count})`;
-      list.innerHTML=cart.length?cart.map((i,ix)=>`<li class="drawer-item"><img src="assets/${i.img}.webp" alt="">
-        <div class="item-info"><h3>${i.name}</h3><p>Antal: ${i.qty}</p></div>
-        <div class="item-side"><span class="item-price">${kr(i.qty*i.price)}</span><button type="button" class="secondary" data-remove="${ix}">Ta bort<span class="sr"> ${i.name}</span></button></div></li>`).join('')
-        :'<li class="drawer-empty">Varukorgen är tom.</li>';
-      $('#shipText').textContent=sub>=299?'Du har fri frakt.':`Du har ${299-sub} kr kvar till fri frakt. Fri frakt gäller vid köp över 299 kr.`;
-      $('#subTotal').textContent=kr(sub);$('#shipCost').textContent=kr(ship);$('#grandTotal').textContent='Totalt '+kr(sub+ship);
-    }
-    function add(name,imgKey,price,qty){
-      const f=cart.find(i=>i.name===name); if(f)f.qty+=qty; else cart.push({name,img:imgKey,price,qty});
-      render(); status.textContent=''; setTimeout(()=>{status.textContent=`${name}, ${qty} ${qty===1?'styck':'stycken'}, har lagts i varukorgen.`},150);
-    }
-    function open(){backdrop.hidden=false;drawer.hidden=false;outside.forEach(e=>e.inert=true);$('#drawerClose').focus()}
-    function close(){backdrop.hidden=true;drawer.hidden=true;outside.forEach(e=>e.inert=false);cartBtn.focus()}
-    $('#addCream').addEventListener('click',()=>add('Hudkräm Mild','cream',129,parseInt($('#qty-cream').value,10)||1));
-    $$('.card-buy').forEach(b=>b.addEventListener('click',()=>add(b.dataset.name,b.dataset.img,+b.dataset.price,1)));
-    list.addEventListener('click',e=>{
-      const b=e.target.closest('[data-remove]');if(!b)return;const it=cart.splice(+b.dataset.remove,1)[0];render();$('#drawerClose').focus();status.textContent='';setTimeout(()=>{status.textContent=`${it.name} har tagits bort.`},150)});
-    $('#drawerClose').addEventListener('click',close);$('#drawerContinue').addEventListener('click',close);backdrop.addEventListener('click',close);
-    drawer.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){e.preventDefault();close();return}
-      if(e.key==='Tab'){const f=$$('button,input,a[href]',drawer).filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];
-        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
-    });
-    render();
-    return {onCart:open,cleanup(){outside.forEach(e=>e.inert=false)}};
-  }},
+      <p class="updated">Senast uppdaterad 1 december 2026.</p>
+    </article>
+    <nav class="a11y-side" aria-labelledby="sideH">
+      <h2 id="sideH">Trygg shopping</h2>
+      <ul role="list">
+        <li><a href="#">Köpvillkor</a></li>
+        <li><a href="#" aria-current="page">Tillgänglighet</a></li>
+        <li><a href="#">Integritet och cookies</a></li>
+        <li><a href="#">Leverans och retur</a></li>
+      </ul>
+    </nav>
+  </div>`;}},
 
 /* 3 */ {id:'fokusordning',
   crumbs:['Start','Mat','Frukt'],
