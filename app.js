@@ -143,9 +143,9 @@ const EXAMPLES=[
     <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
       <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2></div>
       <div class="drawer-block">
-        <p class="label-block" id="deliveryLbl">Leverans</p>
+        <p class="label-block" id="deliveryLbl">Välj leveranssätt</p>
         <div class="delivery-btns" role="group" aria-labelledby="deliveryLbl">
-          <button type="button" class="secondary" id="chooseTime" aria-expanded="false" aria-controls="timeList">Välj leveranstid</button>
+          <button type="button" class="secondary" id="chooseTime" aria-expanded="false" aria-controls="timeList">Hemleverans</button>
           <button type="button" class="secondary" id="pickup" aria-pressed="false">Hämta i butik</button>
         </div>
         <div class="times" id="timeList" hidden>${['09.00–11.00','13.00–15.00','17.00–19.00'].map(t=>`<button type="button" class="secondary time" data-time="${t}">${t}</button>`).join('')}</div>
@@ -160,7 +160,7 @@ const EXAMPLES=[
     </div>`;},
   init(v){
     const ok=v==='losning';
-    const cart=[{name:'Päron Gyllen',img:'apples',price:39.95,qty:1},{name:'Fruktkorg Kontor',img:'apples',price:249,qty:1}];
+    const cart=[{name:'Päron Gyllen',img:'apples',price:39.95,qty:1},{name:'Äpplen Syrliga',img:'apples',price:29.95,qty:2},{name:'Fruktkorg Kontor',img:'apples',price:249,qty:1},{name:'Äppelmust Gården',img:'apples',price:34.90,qty:3}];
     const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
     const timeBtn=$('#chooseTime'),pickBtn=$('#pickup'),times=$('#timeList'),choice=$('#deliveryChoice');
     const outside=['.demo-bar','.skip-wrap','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
