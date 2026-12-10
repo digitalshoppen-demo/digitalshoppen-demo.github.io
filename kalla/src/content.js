@@ -134,8 +134,8 @@ const EXAMPLES=[
   crumbs:['Start','Mat','Frukt'],
   main(){return `${product({imgKey:'apples',alt:'Röda och gröna äpplen i en brun papperspåse.',title:'Äpplen Skördemix',price:'32,95 kr per kilo',
       desc:'Svenska äpplen i blandade sorter, säljs per kilo.',
-      fields:`<div class="field"><button type="button" id="openTime" class="secondary">Välj leveranstid</button></div>`,
-      buy:`${stepper('qty-apple')}<button type="button" class="primary">Lägg i varukorgen</button>${wishBtn()}`})}
+      fields:`<div class="field">${stepper('qty-apple')}</div><div class="field"><button type="button" id="openTime" class="secondary">Välj leveranstid</button></div>`,
+      buy:`<button type="button" class="primary">Lägg i varukorgen</button>${wishBtn()}`})}
     ${similar([{img:'apples',name:'Päron Gyllen',price:'39,95 kr'},{img:'apples',name:'Äpplen Syrliga',price:'29,95 kr'},{img:'apples',name:'Fruktkorg Kontor',price:'249 kr'}])}`;},
   overlay(){return `<div id="modal" class="modal" hidden>
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
