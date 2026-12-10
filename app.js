@@ -160,7 +160,7 @@ const EXAMPLES=[
     </div>`;},
   init(v){
     const ok=v==='losning';
-    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Hörlurar Lätt',img:'headphones2',price:799,qty:1},{name:'USB-C-kabel Grön',img:'cable2',price:169,qty:2},{name:'Dricksglas Klar',img:'tumbler',price:49,qty:4}];
+    const cart=[{name:'Plåster Mix',img:'bandages',price:59,qty:1},{name:'Handkräm Mjuk',img:'cream',price:89,qty:1},{name:'Dricksglas Klar',img:'tumbler',price:49,qty:4}];
     const drawer=$('#drawer'),backdrop=$('#drawerBackdrop'),list=$('#drawerItems'),status=$('#cartStatus'),cartBtn=$('#cart');
     const timeBtn=$('#chooseTime'),pickBtn=$('#pickup'),times=$('#timeList'),choice=$('#deliveryChoice');
     const outside=['.demo-bar','.skip-wrap','.site-header','#crumbs','main','.site-footer','.switch-band'].map(x=>$(x));
