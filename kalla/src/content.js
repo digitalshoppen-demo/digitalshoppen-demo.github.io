@@ -9,7 +9,7 @@ const ICON={
   right:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   close:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
-const img=(k,alt='')=>`<img src="assets/${k}.webp" alt="${alt}">`;
+const img=(k,alt='')=>`<img src="${k.startsWith('http')?k:`assets/${k}.webp`}" alt="${alt}">`;
 
 function crumbsHTML(items){
   return '<ol>'+items.map((t,i)=>i===items.length-1
@@ -218,19 +218,59 @@ const EXAMPLES=[
     ${similar([{img:'washer',name:'Tvättmaskin Kompakt',price:'5 490 kr'},{img:'washer',name:'Tvättmaskin Tyst',price:'7 990 kr'},{img:'washer',name:'Tvättmaskin Snål',price:'8 490 kr'}])}`;}},
 
 /* 6 */ {id:'rubriker',
-  crumbs:['Start','Teknik','Hörlurar'],
+  crumbs:['Start','Support','Bärbara datorer','Laptop Lätt Pro'],
   main(v){
     const bad=v==='problem';
-    const h2=(t,id)=>bad?`<div class="visual-h2">${t}</div>`:`<h2 id="${id}">${t}</h2>`;
-    const sec=(id,inner)=>bad?`<div class="section">${inner}</div>`:`<section class="section" aria-labelledby="${id}">${inner}</section>`;
-    return `${product({imgKey:'headphones1',alt:'Trådlösa hörlurar som sitter över örat, i grönt och svart med stoppade kåpor.',title:'Hörlurar Tyst',price:'1 499 kr',
-      desc:'Trådlösa hörlurar med brusreducering.',
-      fields:`<div class="field"><label for="color">Färg</label><select id="color"><option>Grön</option><option>Ljusgrå</option></select></div>`,
-      buy:`<button type="button" class="primary">Lägg i varukorgen</button>${wishBtn()}`})}
-    ${sec('descH',`${h2('Produktbeskrivning','descH')}<p>Hörlurarna har aktiv brusreducering, mjuka öronkuddar och lång batteritid.</p>
-      <dl class="specs"><dt>Batteritid</dt><dd>30 timmar</dd><dt>Anslutning</dt><dd>Bluetooth</dd><dt>Vikt</dt><dd>250 gram</dd></dl>`)}
-    ${sec('similarH',`${h2('Liknande produkter','similarH')}${cards([{img:'headphones2',name:'Hörlurar Lätt',price:'799 kr'},{img:'headphones1',name:'Hörlurar Studio',price:'999 kr'},{img:'headphones2',name:'Hörlurar Sport',price:'1 199 kr'}],{plainTitle:bad})}`)}
-    ${sec('alsoH',`${h2('Andra köpte även','alsoH')}${cards([{img:'headphones2',name:'Hörlursfodral',price:'199 kr'},{img:'cable1',name:'Ljudkabel',price:'149 kr'}],{plainTitle:bad})}`)}`;}},
+    const H=(n,t,id)=>bad?`<p class="vh${n}" id="${id}">${t}</p>`:`<h${n} id="${id}">${t}</h${n}>`;
+    const sec=(id,inner)=>bad?`<div class="support-sec">${inner}</div>`:`<section class="support-sec" aria-labelledby="${id}">${inner}</section>`;
+    const files=(label,rows)=>`<div class="table-scroll" role="region" tabindex="0" aria-label="Filer: ${label}"><table class="dl-table">
+        <thead><tr><th scope="col">Namn</th><th scope="col">Version</th><th scope="col">Datum</th><th scope="col">Storlek</th><th scope="col"><span class="sr">Ladda ner</span></th></tr></thead>
+        <tbody>${rows.map(([n,ver,d,sz])=>`<tr><td>${n}</td><td>${ver}</td><td>${d}</td><td class="num">${sz}</td><td><button type="button" class="secondary dl-btn">Ladda ner<span class="sr">, ${n}</span></button></td></tr>`).join('')}</tbody></table></div>`;
+    const LAPTOP='https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?w=900&q=75&fm=jpg';
+    return `<div class="support-hero">
+        <div class="support-img">${img(LAPTOP,'Öppen silverfärgad bärbar dator med svart tangentbord, sedd snett ovanifrån.')}</div>
+        <div>
+          <h1>Support för Laptop Lätt Pro</h1>
+          <p class="updated">Senast uppdaterad 2 december 2026</p>
+          <p>Här hittar du drivrutiner, manualer och svar på vanliga frågor för din dator.</p>
+          <dl class="spec-list"><dt>Modellnummer</dt><dd>LLP-14A</dd><dt>Artikelnummer</dt><dd>DS-48213</dd><dt>Operativsystem</dt><dd>Windows 11 Home</dd></dl>
+          <p><a href="#">Byt produkt</a></p>
+        </div>
+      </div>
+      <nav class="onpage" aria-label="På den här sidan"><ul role="list">
+        <li><a href="#drivH">Drivrutiner</a></li><li><a href="#manH">Manualer</a></li><li><a href="#faqH">Vanliga frågor</a></li><li><a href="#warrH">Garanti</a></li></ul></nav>
+      ${sec('drivH',`${H(2,'Drivrutiner och nedladdningar','drivH')}
+        <p>Välj operativsystem för att se de filer som passar din dator. Installera alltid BIOS-uppdateringar med laddaren ansluten.</p>
+        <div class="field"><label for="osSel">Operativsystem</label><select id="osSel"><option>Windows 11, 64-bitars</option><option>Windows 10, 64-bitars</option></select></div>
+        ${H(3,'BIOS och firmware','biosH')}
+        ${files('BIOS och firmware',[['BIOS-uppdatering','1.08','2026-11-14','12,4 MB'],['Firmware för dockningsstation','2.3.1','2026-09-02','4,1 MB']])}
+        ${H(3,'Drivrutiner','drvH')}
+        ${files('Drivrutiner',[['Ljuddrivrutin','6.0.9512','2026-10-21','38,2 MB'],['Grafikdrivrutin','31.0.101','2026-11-03','612 MB'],['Wi-Fi-drivrutin','23.60.1','2026-08-19','45,7 MB'],['Bluetooth-drivrutin','23.60.0','2026-08-19','18,3 MB'],['Drivrutin för pekplatta','19.5.2','2026-06-30','9,8 MB']])}
+        ${H(3,'Program','progH')}
+        ${files('Program',[['Kontrollpanel för Lätt Pro','4.2.0','2026-11-20','96,5 MB'],['Batterihanterare','1.6.3','2026-07-11','22,0 MB']])}`)}
+      ${sec('manH',`${H(2,'Manualer och guider','manH')}
+        <ul class="doc-list" role="list">
+          <li><a href="#">Snabbstartsguide</a><span>PDF, 2,1 MB. Svenska, engelska, norska, danska, finska</span></li>
+          <li><a href="#">Användarhandbok</a><span>PDF, 8,7 MB. Svenska och engelska</span></li>
+          <li><a href="#">Säkerhet och föreskrifter</a><span>PDF, 1,4 MB. Flera språk</span></li>
+          <li><a href="#">Information om tillgänglighet</a><span>PDF, 0,9 MB. Svenska och engelska</span></li>
+        </ul>`)}
+      ${sec('startH',`${H(2,'Innan du börjar','startH')}
+        <ol class="check-list">
+          <li>Ladda datorn i minst en timme innan du startar den första gången.</li>
+          <li>Anslut till ett trådlöst nätverk och installera alla Windows-uppdateringar.</li>
+          <li>Registrera datorn för att få besked om nya drivrutiner och garantiärenden.</li>
+        </ol>`)}
+      ${sec('faqH',`${H(2,'Vanliga frågor','faqH')}
+        ${H(3,'Datorn startar inte','faq1')}<p>Anslut laddaren och vänta i fem minuter. Håll sedan strömknappen intryckt i tio sekunder och försök starta igen.</p>
+        ${H(3,'Batteriet laddar inte','faq2')}<p>Kontrollera att laddaren sitter i USB-C-porten på vänster sida. Öppna Batterihanteraren och se om laddningen är begränsad till 80 procent.</p>
+        ${H(3,'Skärmen är svart men datorn är på','faq3')}<p>Tryck Windows, Ctrl, Skift och B samtidigt för att starta om grafikdrivrutinen.</p>
+        ${H(3,'Hur uppdaterar jag BIOS?','faq4')}<p>Ladda ner BIOS-uppdateringen ovan, anslut laddaren och kör filen. Stäng inte av datorn medan uppdateringen pågår.</p>`)}
+      ${sec('warrH',`${H(2,'Garanti och reparation','warrH')}
+        <p>Laptop Lätt Pro har två års garanti från inköpsdagen. Garantin gäller fel i material och tillverkning, men inte skador som orsakats av vätska eller fall.</p>
+        <ul class="arrow-list"><li>Kontrollera garantistatus med serienumret på datorns undersida.</li><li>Skicka in datorn för reparation med en kostnadsfri fraktsedel.</li></ul>`)}
+      ${sec('helpH',`${H(2,'Behöver du mer hjälp?','helpH')}
+        <dl class="contact-list"><dt>Chatt</dt><dd>Vardagar 8–20</dd><dt>Telefon</dt><dd>08-123 456 79</dd><dt>E-post</dt><dd><a href="#">support@digitalshoppen.example</a></dd></dl>`)}`;}},
 
 /* 7 */ {id:'sprak',
   crumbs:['Start','Kök','Glas'],

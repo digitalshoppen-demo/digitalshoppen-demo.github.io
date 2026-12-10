@@ -238,3 +238,29 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .index-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .index-head svg{width:56px;height:56px;flex:none}
 .index-head h1{margin:0}
+
+/* 1.3.1 Rubriker: supportsida */
+.support-hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;align-items:center}
+.support-img{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#e9e9ea;aspect-ratio:4/3}
+.support-img img{width:100%;height:100%;object-fit:cover;object-position:68% 55%;transform:scale(1.25);transform-origin:68% 55%}
+.support-hero h1{margin-top:0}
+.spec-list{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:12px 0}
+.spec-list dt{font-weight:700}.spec-list dd{margin:0}
+.onpage{margin:28px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.onpage ul{list-style:none;margin:0;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.onpage a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+.support-sec{margin-top:36px}
+.vh2{font-size:1.5rem;font-weight:700;margin:1.3em 0 .6em}
+.vh3,.support-sec h3{font-size:1.15rem;font-weight:700;margin:1.4em 0 .5em}
+.table-scroll{overflow-x:auto}
+.dl-table{width:100%;border-collapse:collapse;min-width:520px}
+.dl-table th,.dl-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dl-table thead th{background:var(--surface2);font-weight:700}
+.dl-table td.num{white-space:nowrap}
+.dl-btn{min-height:40px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.doc-list{list-style:none;margin:0;padding:0}
+.doc-list li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.doc-list a{font-weight:600;color:inherit}
+.doc-list span{color:var(--muted)}
+.check-list li{margin:.4em 0}
+@media(max-width:700px){.support-hero{grid-template-columns:1fr}}

@@ -54,5 +54,6 @@ Mappen `kalla/` innehåller källkoden. Kör `node kalla/build.mjs .` från repo
 ## Bilder och typsnitt
 
 - Bakgrundsbilden i exemplet Kontraster är "House covered with snow near mountain" av Simon Berger på Unsplash, fri att använda under Unsplash-licensen. Den hämtas direkt från Unsplash när sidan visas, så den kräver internetuppkoppling.
+- Laptopbilden i exemplet Rubriker är "Macbook pro on white table" av Giorgio Trovato på Unsplash, fri att använda under Unsplash-licensen. Inget märke syns i bilden. Den hämtas också direkt från Unsplash.
 - Typsnittet Inter ligger inbäddat i projektet.
 - Logotypen är en cirkel i tre färger: blått, orange och turkos.
