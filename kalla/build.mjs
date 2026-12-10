@@ -10,7 +10,7 @@ const content = fs.readFileSync(SRC + 'content.js', 'utf8');
 const runtime = fs.readFileSync(SRC + 'runtime.js', 'utf8');
 const hash = t => crypto.createHash('sha1').update(t).digest('hex').slice(0, 8);
 const CSS_V = hash(fs.readFileSync(SRC + 'style.css', 'utf8'));
-const JS_V = hash(content + runtime);
+
 
 // Kör exempelkoden i en sandlåda för att rendera HTML i förväg
 const ctx = vm.createContext({});
@@ -20,14 +20,17 @@ const { EXAMPLES, crumbsHTML } = ctx.__X;
 // Ordning, filnamn och visningsnamn
 const ORDER = [
   ['kontrast',     'kontraster',     'Kontraster'],
-  ['reflow',       'reflow',         'Responsivitet/Reflow'],
   ['fokusordning', 'fokusordning',   'Fokusordning'],
   ['dragning',     'dragrorelser',   'Dragrörelser'],
+  ['reflow',       'reflow',         'Responsivitet/Reflow'],
   ['rubriker',     'rubriker',       'Rubriker'],
   ['sprak',        'sprakdelar',     'Språkdelar'],
   ['nrv',          'namn-roll-varde','Namn, roll, värde'],
 ];
 const file = (slug, v) => `${slug}-${v}.html`;
+// Standardordningen, som skript på sidorna kan ersätta med en ordning som sparats i webbläsaren
+const ORDER_JSON = JSON.stringify(ORDER.map(([, slug, name]) => ({ slug, name })));
+const JS_V = hash(content + runtime + ORDER_JSON);
 // Exempel som visas i en ram med valbar zoom (1280 × 1024 vid 100–400 %)
 const FRAMED = new Set([]);
 const inner = (slug, v) => `${slug}-${v}-320.html`;
@@ -66,7 +69,7 @@ ${THEME_HEAD}
 ${APP_HEAD}
 <link rel="stylesheet" href="style.css?v=${CSS_V}">
 </head>
-<body data-ex="${id}" data-v="${v}">
+<body data-ex="${id}" data-v="${v}" data-slug="${slug}">
 <div class="demo-bar">
   <div class="wrap demo-inner"><p class="demo-title"><span>${name}:</span> <span class="badge ${v}">${vText(v)}</span></p></div>
 </div>
@@ -155,7 +158,7 @@ ${APP_HEAD}
 
 function indexPage() {
   const items = ORDER.map(([, slug, name]) =>
-    `<li><a href="${file(slug, 'problem')}">${name}: problem</a><a href="${file(slug, 'losning')}">${name}: lösning</a></li>`).join('\n      ');
+    `<li data-slug="${slug}"><span class="ex-name">${name}</span><span class="ex-links"><a href="${file(slug, 'problem')}">${name}: problem</a><a href="${file(slug, 'losning')}">${name}: lösning</a></span></li>`).join('\n      ');
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -179,10 +182,15 @@ ${APP_HEAD}
       <label><input type="radio" name="farglage" value="dark"> Mörkt</label>
     </div>
   </fieldset>
-  <h2>Exempel</h2>
-  <ol class="ex-list" role="list">
+  <div class="ex-head">
+    <h2>Exempel</h2>
+    <button type="button" class="secondary" id="reorderBtn" aria-expanded="false" aria-controls="exList">Ändra ordning</button>
+  </div>
+  <ol class="ex-list" id="exList" role="list">
       ${items}
   </ol>
+  <p class="ex-tools" id="exTools" hidden><button type="button" class="secondary" id="resetOrder">Återställ standardordning</button></p>
+  <div id="orderStatus" class="sr" role="status" aria-live="polite"></div>
 </main>
 <script>
 (function(){
@@ -198,6 +206,34 @@ ${APP_HEAD}
     });
   });
 })();
+(function(){
+  /* Ändra ordning på exemplen. Ordningen sparas i webbläsaren och styr knappen Nästa exempel. */
+  var DEFAULT=${ORDER_JSON},OKEY='ds-ordning';
+  var list=document.getElementById('exList'),btn=document.getElementById('reorderBtn'),tools=document.getElementById('exTools'),status=document.getElementById('orderStatus');
+  var editing=false;
+  function load(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(o)&&o.length===DEFAULT.length&&DEFAULT.every(function(d){return o.indexOf(d.slug)>-1}))return o}catch(e){}return DEFAULT.map(function(d){return d.slug})}
+  function nameOf(slug){for(var i=0;i<DEFAULT.length;i++)if(DEFAULT[i].slug===slug)return DEFAULT[i].name}
+  var order=load();
+  function save(){try{if(order.join()===DEFAULT.map(function(d){return d.slug}).join())localStorage.removeItem(OKEY);else localStorage.setItem(OKEY,JSON.stringify(order))}catch(e){}}
+  function say(t){status.textContent='';setTimeout(function(){status.textContent=t},80)}
+  function render(focus){
+    list.innerHTML=order.map(function(slug,i){var n=nameOf(slug);
+      return '<li data-slug="'+slug+'"><span class="ex-name"><span class="ex-num">'+(i+1)+'.</span> '+n+'</span><span class="ex-links"><a href="'+slug+'-problem.html">'+n+': problem</a><a href="'+slug+'-losning.html">'+n+': lösning</a></span>'+
+        (editing?'<span class="ex-move"><button type="button" class="secondary" data-dir="-1" data-slug="'+slug+'">Flytta upp<span class="sr">, '+n+'</span></button><button type="button" class="secondary" data-dir="1" data-slug="'+slug+'">Flytta ned<span class="sr">, '+n+'</span></button></span>':'')+'</li>'}).join('');
+    if(focus){var b=list.querySelector('button[data-slug="'+focus.slug+'"][data-dir="'+focus.dir+'"]');if(b)b.focus()}
+  }
+  btn.addEventListener('click',function(){editing=!editing;btn.setAttribute('aria-expanded',String(editing));btn.textContent=editing?'Klar med ordningen':'Ändra ordning';tools.hidden=!editing;render()});
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-dir]');if(!b)return;
+    var slug=b.dataset.slug,dir=+b.dataset.dir,i=order.indexOf(slug),j=i+dir;
+    if(j<0){say(nameOf(slug)+' ligger redan först.');return}
+    if(j>=order.length){say(nameOf(slug)+' ligger redan sist.');return}
+    order.splice(i,1);order.splice(j,0,slug);save();render({slug:slug,dir:dir});
+    say(nameOf(slug)+' flyttad till plats '+(j+1)+' av '+order.length+'.');
+  });
+  document.getElementById('resetOrder').addEventListener('click',function(){order=DEFAULT.map(function(d){return d.slug});save();render();say('Standardordningen är återställd.')});
+  render();
+})();
 </script>
 </body>
 </html>
@@ -209,7 +245,7 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(SRC + 'style.css', path.join(OUT, 'style.css'));
 fs.copyFileSync(SRC + 'manifest.webmanifest', path.join(OUT, 'manifest.webmanifest'));
 fs.cpSync(SRC + 'icons', path.join(OUT, 'icons'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'app.js'), content + '\n' + runtime);
+fs.writeFileSync(path.join(OUT, 'app.js'), `const DEMO_ORDER=${ORDER_JSON};\n` + content + '\n' + runtime);
 let n = 0;
 // Ta bort sidor från tidigare byggen
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.unlinkSync(path.join(OUT, f));

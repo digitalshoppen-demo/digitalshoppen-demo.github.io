@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=94ee5e98">
+<link rel="stylesheet" href="style.css?v=0a3419ed">
 </head>
 <body data-ex="index">
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
@@ -27,16 +27,21 @@
       <label><input type="radio" name="farglage" value="dark"> Mörkt</label>
     </div>
   </fieldset>
-  <h2>Exempel</h2>
-  <ol class="ex-list" role="list">
-      <li><a href="kontraster-problem.html">Kontraster: problem</a><a href="kontraster-losning.html">Kontraster: lösning</a></li>
-      <li><a href="reflow-problem.html">Responsivitet/Reflow: problem</a><a href="reflow-losning.html">Responsivitet/Reflow: lösning</a></li>
-      <li><a href="fokusordning-problem.html">Fokusordning: problem</a><a href="fokusordning-losning.html">Fokusordning: lösning</a></li>
-      <li><a href="dragrorelser-problem.html">Dragrörelser: problem</a><a href="dragrorelser-losning.html">Dragrörelser: lösning</a></li>
-      <li><a href="rubriker-problem.html">Rubriker: problem</a><a href="rubriker-losning.html">Rubriker: lösning</a></li>
-      <li><a href="sprakdelar-problem.html">Språkdelar: problem</a><a href="sprakdelar-losning.html">Språkdelar: lösning</a></li>
-      <li><a href="namn-roll-varde-problem.html">Namn, roll, värde: problem</a><a href="namn-roll-varde-losning.html">Namn, roll, värde: lösning</a></li>
+  <div class="ex-head">
+    <h2>Exempel</h2>
+    <button type="button" class="secondary" id="reorderBtn" aria-expanded="false" aria-controls="exList">Ändra ordning</button>
+  </div>
+  <ol class="ex-list" id="exList" role="list">
+      <li data-slug="kontraster"><span class="ex-name">Kontraster</span><span class="ex-links"><a href="kontraster-problem.html">Kontraster: problem</a><a href="kontraster-losning.html">Kontraster: lösning</a></span></li>
+      <li data-slug="fokusordning"><span class="ex-name">Fokusordning</span><span class="ex-links"><a href="fokusordning-problem.html">Fokusordning: problem</a><a href="fokusordning-losning.html">Fokusordning: lösning</a></span></li>
+      <li data-slug="dragrorelser"><span class="ex-name">Dragrörelser</span><span class="ex-links"><a href="dragrorelser-problem.html">Dragrörelser: problem</a><a href="dragrorelser-losning.html">Dragrörelser: lösning</a></span></li>
+      <li data-slug="reflow"><span class="ex-name">Responsivitet/Reflow</span><span class="ex-links"><a href="reflow-problem.html">Responsivitet/Reflow: problem</a><a href="reflow-losning.html">Responsivitet/Reflow: lösning</a></span></li>
+      <li data-slug="rubriker"><span class="ex-name">Rubriker</span><span class="ex-links"><a href="rubriker-problem.html">Rubriker: problem</a><a href="rubriker-losning.html">Rubriker: lösning</a></span></li>
+      <li data-slug="sprakdelar"><span class="ex-name">Språkdelar</span><span class="ex-links"><a href="sprakdelar-problem.html">Språkdelar: problem</a><a href="sprakdelar-losning.html">Språkdelar: lösning</a></span></li>
+      <li data-slug="namn-roll-varde"><span class="ex-name">Namn, roll, värde</span><span class="ex-links"><a href="namn-roll-varde-problem.html">Namn, roll, värde: problem</a><a href="namn-roll-varde-losning.html">Namn, roll, värde: lösning</a></span></li>
   </ol>
+  <p class="ex-tools" id="exTools" hidden><button type="button" class="secondary" id="resetOrder">Återställ standardordning</button></p>
+  <div id="orderStatus" class="sr" role="status" aria-live="polite"></div>
 </main>
 <script>
 (function(){
@@ -51,6 +56,34 @@
       try{if(val==='auto'){localStorage.removeItem(KEY)}else{localStorage.setItem(KEY,val)}}catch(e){}
     });
   });
+})();
+(function(){
+  /* Ändra ordning på exemplen. Ordningen sparas i webbläsaren och styr knappen Nästa exempel. */
+  var DEFAULT=[{"slug":"kontraster","name":"Kontraster"},{"slug":"fokusordning","name":"Fokusordning"},{"slug":"dragrorelser","name":"Dragrörelser"},{"slug":"reflow","name":"Responsivitet/Reflow"},{"slug":"rubriker","name":"Rubriker"},{"slug":"sprakdelar","name":"Språkdelar"},{"slug":"namn-roll-varde","name":"Namn, roll, värde"}],OKEY='ds-ordning';
+  var list=document.getElementById('exList'),btn=document.getElementById('reorderBtn'),tools=document.getElementById('exTools'),status=document.getElementById('orderStatus');
+  var editing=false;
+  function load(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(o)&&o.length===DEFAULT.length&&DEFAULT.every(function(d){return o.indexOf(d.slug)>-1}))return o}catch(e){}return DEFAULT.map(function(d){return d.slug})}
+  function nameOf(slug){for(var i=0;i<DEFAULT.length;i++)if(DEFAULT[i].slug===slug)return DEFAULT[i].name}
+  var order=load();
+  function save(){try{if(order.join()===DEFAULT.map(function(d){return d.slug}).join())localStorage.removeItem(OKEY);else localStorage.setItem(OKEY,JSON.stringify(order))}catch(e){}}
+  function say(t){status.textContent='';setTimeout(function(){status.textContent=t},80)}
+  function render(focus){
+    list.innerHTML=order.map(function(slug,i){var n=nameOf(slug);
+      return '<li data-slug="'+slug+'"><span class="ex-name"><span class="ex-num">'+(i+1)+'.</span> '+n+'</span><span class="ex-links"><a href="'+slug+'-problem.html">'+n+': problem</a><a href="'+slug+'-losning.html">'+n+': lösning</a></span>'+
+        (editing?'<span class="ex-move"><button type="button" class="secondary" data-dir="-1" data-slug="'+slug+'">Flytta upp<span class="sr">, '+n+'</span></button><button type="button" class="secondary" data-dir="1" data-slug="'+slug+'">Flytta ned<span class="sr">, '+n+'</span></button></span>':'')+'</li>'}).join('');
+    if(focus){var b=list.querySelector('button[data-slug="'+focus.slug+'"][data-dir="'+focus.dir+'"]');if(b)b.focus()}
+  }
+  btn.addEventListener('click',function(){editing=!editing;btn.setAttribute('aria-expanded',String(editing));btn.textContent=editing?'Klar med ordningen':'Ändra ordning';tools.hidden=!editing;render()});
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-dir]');if(!b)return;
+    var slug=b.dataset.slug,dir=+b.dataset.dir,i=order.indexOf(slug),j=i+dir;
+    if(j<0){say(nameOf(slug)+' ligger redan först.');return}
+    if(j>=order.length){say(nameOf(slug)+' ligger redan sist.');return}
+    order.splice(i,1);order.splice(j,0,slug);save();render({slug:slug,dir:dir});
+    say(nameOf(slug)+' flyttad till plats '+(j+1)+' av '+order.length+'.');
+  });
+  document.getElementById('resetOrder').addEventListener('click',function(){order=DEFAULT.map(function(d){return d.slug});save();render();say('Standardordningen är återställd.')});
+  render();
 })();
 </script>
 </body>

@@ -8,12 +8,14 @@ Sidan finns på https://digitalshoppen-demo.github.io/
 
 Översikten `index.html` har länkar till alla sidor och ett val av färgläge: automatiskt, ljust eller mörkt. Valet sparas i webbläsaren och gäller alla sidor. Logotypen "Digitalshoppen" leder alltid hit.
 
+Med knappen Ändra ordning kan exemplen flyttas upp och ned. Ordningen sparas i webbläsaren och styr knappen Nästa exempel på sidorna. Återställ standardordning tar tillbaka ordningen i tabellen nedan.
+
 | Exempel | Problem | Lösning |
 |---|---|---|
 | Kontraster | kontraster-problem.html | kontraster-losning.html |
-| Responsivitet/Reflow | reflow-problem.html | reflow-losning.html |
 | Fokusordning | fokusordning-problem.html | fokusordning-losning.html |
 | Dragrörelser | dragrorelser-problem.html | dragrorelser-losning.html |
+| Responsivitet/Reflow | reflow-problem.html | reflow-losning.html |
 | Rubriker | rubriker-problem.html | rubriker-losning.html |
 | Språkdelar | sprakdelar-problem.html | sprakdelar-losning.html |
 | Namn, roll, värde | namn-roll-varde-problem.html | namn-roll-varde-losning.html |

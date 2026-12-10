@@ -26,7 +26,7 @@ function cards(list,{plainTitle=false,extraClass='cards',noBuy=false}={}){
   </li>`).join('')+'</ul>';
 }
 function similar(list,opts={}){
-  return `<section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>${cards(list,opts)}</section>`;
+  return `<section class="section"><h2 id="similarH">Liknande produkter</h2>${cards(list,opts)}</section>`;
 }
 function stepper(id,{minus='Minska antal',plus='Öka antal'}={}){
   return `<div class="qty" role="group" aria-labelledby="${id}-lbl">
@@ -72,10 +72,10 @@ const EXAMPLES=[
 /* 1 */ {id:'kontrast',
   crumbs:['Start','Skor','Vinterskor'],
   main(){return `
-    <section class="campaign" aria-label="Kampanj">
+    <div class="campaign">
       ${img('boots')}
       <p class="campaign-copy"><strong>Vinterveckor</strong><span>Skor för kalla dagar</span></p>
-    </section>
+    </div>
     ${product({imgKey:'boots',alt:'Ett par grågröna vinterkängor med fuskpälskant, snörning och grov svart sula.',title:'Vinterkänga Fjäll',price:'1 299 kr',
       desc:'Fodrad och vattentät känga för kalla och blöta dagar.',
       fields:`<div class="field"><label for="size">Storlek</label><select id="size"><option value="">Välj storlek</option>${[36,37,38,39,40,41,42].map(s=>`<option>${s}</option>`).join('')}</select></div>`,
@@ -119,7 +119,7 @@ const EXAMPLES=[
       </div>
       <p class="updated">Senast uppdaterad 1 december 2026.</p>
     </article>
-    <nav class="a11y-side" aria-labelledby="sideH">
+    <div class="a11y-side">
       <h2 id="sideH">Trygg shopping</h2>
       <ul role="list">
         <li><a href="#">Köpvillkor</a></li>
@@ -127,7 +127,7 @@ const EXAMPLES=[
         <li><a href="#">Integritet och cookies</a></li>
         <li><a href="#">Leverans och retur</a></li>
       </ul>
-    </nav>
+    </div>
   </div>`;}},
 
 /* 3 */ {id:'fokusordning',
@@ -174,7 +174,7 @@ const EXAMPLES=[
       desc:'Lätt och vindtät vårjacka med hög krage och två fickor med dragkedja.',
       fields:`<div class="field"><label for="size">Storlek</label><select id="size"><option value="">Välj storlek</option>${['XS','S','M','L','XL'].map(s=>`<option>${s}</option>`).join('')}</select></div>`,
       buy:`<button type="button" class="primary">Lägg i varukorgen</button>${wishBtn()}`})}
-      <section class="section" aria-labelledby="similarH"><h2 id="similarH">Liknande produkter</h2>
+      <section class="section"><h2 id="similarH">Liknande produkter</h2>
         <div class="slider">${arrows}${cards(jackets,{extraClass:'track',noBuy:true})}</div></section>`;},
   init(v){
     $$('.slider').forEach(slider=>{
@@ -222,8 +222,8 @@ const EXAMPLES=[
   main(v){
     const bad=v==='problem';
     const H=(n,t,id)=>bad?`<p class="vh${n}" id="${id}">${t}</p>`:`<h${n} id="${id}">${t}</h${n}>`;
-    const sec=(id,inner)=>bad?`<div class="support-sec">${inner}</div>`:`<section class="support-sec" aria-labelledby="${id}">${inner}</section>`;
-    const files=(label,rows)=>`<div class="table-scroll" role="region" tabindex="0" aria-label="Filer: ${label}"><table class="dl-table">
+    const sec=(id,inner)=>bad?`<div class="support-sec">${inner}</div>`:`<section class="support-sec">${inner}</section>`;
+    const files=(label,rows)=>`<div class="table-scroll"><table class="dl-table">
         <thead><tr><th scope="col">Namn</th><th scope="col">Version</th><th scope="col">Datum</th><th scope="col">Storlek</th><th scope="col"><span class="sr">Ladda ner</span></th></tr></thead>
         <tbody>${rows.map(([n,ver,d,sz])=>`<tr><td>${n}</td><td>${ver}</td><td>${d}</td><td class="num">${sz}</td><td><button type="button" class="secondary dl-btn">Ladda ner<span class="sr">, ${n}</span></button></td></tr>`).join('')}</tbody></table></div>`;
     const LAPTOP='https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?w=900&q=75&fm=jpg';
@@ -237,8 +237,8 @@ const EXAMPLES=[
           <p><a href="#">Byt produkt</a></p>
         </div>
       </div>
-      <nav class="onpage" aria-label="På den här sidan"><ul role="list">
-        <li><a href="#drivH">Drivrutiner</a></li><li><a href="#manH">Manualer</a></li><li><a href="#faqH">Vanliga frågor</a></li><li><a href="#warrH">Garanti</a></li></ul></nav>
+      <div class="onpage"><ul role="list">
+        <li><a href="#drivH">Drivrutiner</a></li><li><a href="#manH">Manualer</a></li><li><a href="#faqH">Vanliga frågor</a></li><li><a href="#warrH">Garanti</a></li></ul></div>
       ${sec('drivH',`${H(2,'Drivrutiner och nedladdningar','drivH')}
         <p>Välj operativsystem för att se de filer som passar din dator. Installera alltid BIOS-uppdateringar med laddaren ansluten.</p>
         <div class="field"><label for="osSel">Operativsystem</label><select id="osSel"><option>Windows 11, 64-bitars</option><option>Windows 10, 64-bitars</option></select></div>
