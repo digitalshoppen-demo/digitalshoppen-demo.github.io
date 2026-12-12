@@ -201,6 +201,8 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .menu{position:absolute;z-index:5;left:0;top:calc(100% + 4px);width:100%;border:1px solid var(--control);border-radius:8px;background:var(--surface);padding:4px;box-shadow:var(--shadow)}
 .menu button{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:6px;background:none}
 .menu button:hover{background:var(--surface2)}
+.menu-opt{padding:10px;border-radius:6px;cursor:pointer}
+.menu-opt:hover{background:var(--surface2)}
 
 @media(max-width:699px){
  .wrap{padding-inline:14px}

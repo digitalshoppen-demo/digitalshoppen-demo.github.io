@@ -320,7 +320,7 @@ const EXAMPLES=[
     const length=v==='problem'
       ?`<div class="field"><span class="label-block">Välj längd</span>
           <div class="combo"><button type="button" id="comboBtn" class="combo-btn" aria-label="Välj längd" aria-haspopup="menu" aria-expanded="false"><span id="comboValue">1 meter</span><span aria-hidden="true">⌄</span></button>
-          <div id="lengthMenu" class="menu" hidden>${['0,5 meter','1 meter','2 meter','3 meter'].map(t=>`<button type="button">${t}</button>`).join('')}</div></div></div>`
+          <div id="lengthMenu" class="menu" aria-hidden="true" hidden>${['0,5 meter','1 meter','2 meter','3 meter'].map(t=>`<div class="menu-opt">${t}</div>`).join('')}</div></div></div>`
       :`<div class="field"><label for="length">Välj längd</label><select id="length"><option>0,5 meter</option><option selected>1 meter</option><option>2 meter</option><option>3 meter</option></select></div>`;
     return `${product({imgKey:'cable1',alt:'Svart flätad USB-C-kabel som ligger hoprullad i en ögla.',title:'USB-C-kabel Flätad',price:'149 kr',
       desc:'Flätad kabel för laddning och dataöverföring.',fields:length,
@@ -337,7 +337,9 @@ const EXAMPLES=[
     if(v==='problem'){
       const btn=$('#comboBtn'),menu=$('#lengthMenu');
       btn.addEventListener('click',()=>{menu.hidden=!menu.hidden;btn.setAttribute('aria-expanded',String(!menu.hidden))});
-      $$('button',menu).forEach(b=>b.addEventListener('click',()=>{$('#comboValue').textContent=b.textContent;menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}));
+      /* Problem: alternativen är dolda för hjälpmedel och kan inte nås med tangentbordet, bara klickas med mus */
+      $$('.menu-opt',menu).forEach(o=>o.addEventListener('click',()=>{$('#comboValue').textContent=o.textContent;menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}));
+      document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.combo')){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
       add.addEventListener('click',()=>{count+=parseInt(qty.value,10)||1;setCart(count)});
     } else {
       const status=$('#cableStatus');
