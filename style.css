@@ -313,3 +313,5 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 /* Favoritknapp */
 .fav-btn.is-on svg{fill:currentColor}
 .fav-btn.is-on{color:#B42318;border-color:#B42318}
+
+.field+.price-row{margin-top:4px}

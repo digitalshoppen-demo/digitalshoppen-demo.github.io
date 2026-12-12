@@ -43,14 +43,16 @@ function wishBtn(label='Lägg till i önskelistan'){
   return `<button type="button" class="icon-btn" aria-label="${label}">${ICON.heart}</button>`;
 }
 const stock=`<p class="stock"><span class="dot" aria-hidden="true"></span><span>I lager. Leverans 2–4 vardagar.</span></p>`;
-function product({imgKey,alt,title,price,desc,fields='',buy}){
+function product({imgKey,alt,title,price,desc,fields='',buy,priceAfterFields=false}){
+  const pr=`<p class="price-row"><span class="label">Pris:</span><span class="price" id="price">${price}</span></p>`;
   return `<article class="product" aria-labelledby="productTitle">
     <div class="media">${img(imgKey,alt)}</div>
     <div>
       <h1 id="productTitle">${title}</h1>
-      <p class="price-row"><span class="label">Pris:</span><span class="price">${price}</span></p>
+      ${priceAfterFields?'':pr}
       <p>${desc}</p>
       ${fields}
+      ${priceAfterFields?pr:''}
       <div class="buy">${buy}</div>
       ${stock}
     </div>
@@ -323,13 +325,15 @@ const EXAMPLES=[
           <div class="combo"><button type="button" id="comboBtn" class="combo-btn" aria-label="Välj längd" aria-haspopup="menu" aria-expanded="false"><span id="comboValue">1 meter</span><span aria-hidden="true">⌄</span></button>
           <div id="lengthMenu" class="menu" aria-hidden="true" hidden>${['0,5 meter','1 meter','2 meter','3 meter'].map(t=>`<div class="menu-opt">${t}</div>`).join('')}</div></div></div>`
       :`<div class="field"><label for="length">Välj längd</label><select id="length"><option>0,5 meter</option><option selected>1 meter</option><option>2 meter</option><option>3 meter</option></select></div>`;
-    return `${product({imgKey:'cable1',alt:'Svart flätad USB-C-kabel som ligger hoprullad i en ögla.',title:'USB-C-kabel Flätad',price:'149 kr',
-      desc:'Flätad kabel för laddning och dataöverföring.',fields:length,
+    return `${product({imgKey:'cable1',alt:'Svart flätad USB-C-kabel som ligger hoprullad i en ögla.',title:'USB-C-kabel Flätad',price:'149 kr',priceAfterFields:true,
+      desc:'Flätad kabel för laddning och dataöverföring. Priset beror på längden.',fields:length,
       buy:`${stepper('qty-cable')}<button type="button" class="primary" id="addCable">Lägg i varukorgen</button><button type="button" class="icon-btn fav-btn" id="favBtn" aria-label="Favoritmarkera"${v==='losning'?' aria-pressed="false"':''}>${ICON.heart}</button>`})}
       ${v==='losning'?'<div id="cableStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>':''}
     ${similar([{img:'cable2',name:'USB-C-kabel Grön',price:'169 kr'},{img:'cable1',name:'USB-C-kabel Kort',price:'119 kr'},{img:'cable2',name:'USB-C-kabel Lång',price:'219 kr'}])}`;},
   init(v){
     const add=$('#addCable'),qty=$('#qty-cable'),fav=$('#favBtn');
+    const PRICES={'0,5 meter':119,'1 meter':149,'2 meter':179,'3 meter':219};
+    const setPrice=len=>{$('#price').textContent=PRICES[len]+' kr'};
     let count=1; setCart(count);
     fav.addEventListener('click',()=>{
       const on=!fav.classList.contains('is-on'); fav.classList.toggle('is-on',on);
@@ -339,11 +343,12 @@ const EXAMPLES=[
       const btn=$('#comboBtn'),menu=$('#lengthMenu');
       btn.addEventListener('click',()=>{menu.hidden=!menu.hidden;btn.setAttribute('aria-expanded',String(!menu.hidden))});
       /* Problem: alternativen är dolda för hjälpmedel och kan inte nås med tangentbordet, bara klickas med mus */
-      $$('.menu-opt',menu).forEach(o=>o.addEventListener('click',()=>{$('#comboValue').textContent=o.textContent;menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}));
+      $$('.menu-opt',menu).forEach(o=>o.addEventListener('click',()=>{$('#comboValue').textContent=o.textContent;setPrice(o.textContent);menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}));
       document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.combo')){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
       add.addEventListener('click',()=>{count+=parseInt(qty.value,10)||1;setCart(count)});
     } else {
-      const status=$('#cableStatus');
+      const status=$('#cableStatus'),sel=$('#length');
+      sel.addEventListener('change',()=>setPrice(sel.value));
       add.addEventListener('click',()=>{
         const n=parseInt(qty.value,10)||1; count+=n; setCart(count);
         status.textContent='';
