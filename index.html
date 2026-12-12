@@ -33,9 +33,9 @@
   </div>
   <ol class="ex-list" id="exList" role="list">
       <li data-slug="kontraster"><span class="ex-name">Kontraster</span><span class="ex-links"><a href="kontraster-problem.html">Kontraster: problem</a><a href="kontraster-losning.html">Kontraster: lösning</a></span></li>
-      <li data-slug="fokusordning"><span class="ex-name">Fokusordning</span><span class="ex-links"><a href="fokusordning-problem.html">Fokusordning: problem</a><a href="fokusordning-losning.html">Fokusordning: lösning</a></span></li>
       <li data-slug="dragrorelser"><span class="ex-name">Dragrörelser</span><span class="ex-links"><a href="dragrorelser-problem.html">Dragrörelser: problem</a><a href="dragrorelser-losning.html">Dragrörelser: lösning</a></span></li>
       <li data-slug="reflow"><span class="ex-name">Responsivitet/Reflow</span><span class="ex-links"><a href="reflow-problem.html">Responsivitet/Reflow: problem</a><a href="reflow-losning.html">Responsivitet/Reflow: lösning</a></span></li>
+      <li data-slug="fokusordning"><span class="ex-name">Fokusordning</span><span class="ex-links"><a href="fokusordning-problem.html">Fokusordning: problem</a><a href="fokusordning-losning.html">Fokusordning: lösning</a></span></li>
       <li data-slug="rubriker"><span class="ex-name">Rubriker</span><span class="ex-links"><a href="rubriker-problem.html">Rubriker: problem</a><a href="rubriker-losning.html">Rubriker: lösning</a></span></li>
       <li data-slug="sprakdelar"><span class="ex-name">Språkdelar</span><span class="ex-links"><a href="sprakdelar-problem.html">Språkdelar: problem</a><a href="sprakdelar-losning.html">Språkdelar: lösning</a></span></li>
       <li data-slug="namn-roll-varde"><span class="ex-name">Namn, roll, värde</span><span class="ex-links"><a href="namn-roll-varde-problem.html">Namn, roll, värde: problem</a><a href="namn-roll-varde-losning.html">Namn, roll, värde: lösning</a></span></li>
@@ -59,7 +59,7 @@
 })();
 (function(){
   /* Ändra ordning på exemplen. Ordningen sparas i webbläsaren och styr knappen Nästa exempel. */
-  var DEFAULT=[{"slug":"kontraster","name":"Kontraster"},{"slug":"fokusordning","name":"Fokusordning"},{"slug":"dragrorelser","name":"Dragrörelser"},{"slug":"reflow","name":"Responsivitet/Reflow"},{"slug":"rubriker","name":"Rubriker"},{"slug":"sprakdelar","name":"Språkdelar"},{"slug":"namn-roll-varde","name":"Namn, roll, värde"}],OKEY='ds-ordning';
+  var DEFAULT=[{"slug":"kontraster","name":"Kontraster"},{"slug":"dragrorelser","name":"Dragrörelser"},{"slug":"reflow","name":"Responsivitet/Reflow"},{"slug":"fokusordning","name":"Fokusordning"},{"slug":"rubriker","name":"Rubriker"},{"slug":"sprakdelar","name":"Språkdelar"},{"slug":"namn-roll-varde","name":"Namn, roll, värde"}],OKEY='ds-ordning';
   var list=document.getElementById('exList'),btn=document.getElementById('reorderBtn'),tools=document.getElementById('exTools'),status=document.getElementById('orderStatus');
   var editing=false;
   function load(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(o)&&o.length===DEFAULT.length&&DEFAULT.every(function(d){return o.indexOf(d.slug)>-1}))return o}catch(e){}return DEFAULT.map(function(d){return d.slug})}
