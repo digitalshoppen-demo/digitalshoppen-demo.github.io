@@ -157,8 +157,8 @@ ${APP_HEAD}
 }
 
 function indexPage() {
-  const items = ORDER.map(([, slug, name]) =>
-    `<li data-slug="${slug}"><span class="ex-name">${name}</span><span class="ex-links"><a href="${file(slug, 'problem')}">${name}: problem</a><a href="${file(slug, 'losning')}">${name}: lösning</a></span></li>`).join('\n      ');
+  const items = ORDER.map(([, slug, name], i) =>
+    `<li data-slug="${slug}"><h3 class="ex-name"><span class="ex-num">${i + 1}.</span> ${name}</h3><span class="ex-links"><a href="${file(slug, 'problem')}">${name}: problem</a><a href="${file(slug, 'losning')}">${name}: lösning</a></span></li>`).join('\n      ');
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -218,7 +218,7 @@ ${APP_HEAD}
   function say(t){status.textContent='';setTimeout(function(){status.textContent=t},80)}
   function render(focus){
     list.innerHTML=order.map(function(slug,i){var n=nameOf(slug);
-      return '<li data-slug="'+slug+'"><span class="ex-name"><span class="ex-num">'+(i+1)+'.</span> '+n+'</span><span class="ex-links"><a href="'+slug+'-problem.html">'+n+': problem</a><a href="'+slug+'-losning.html">'+n+': lösning</a></span>'+
+      return '<li data-slug="'+slug+'"><h3 class="ex-name"><span class="ex-num">'+(i+1)+'.</span> '+n+'</h3><span class="ex-links"><a href="'+slug+'-problem.html">'+n+': problem</a><a href="'+slug+'-losning.html">'+n+': lösning</a></span>'+
         (editing?'<span class="ex-move"><button type="button" class="secondary" data-dir="-1" data-slug="'+slug+'">Flytta upp<span class="sr">, '+n+'</span></button><button type="button" class="secondary" data-dir="1" data-slug="'+slug+'">Flytta ned<span class="sr">, '+n+'</span></button></span>':'')+'</li>'}).join('');
     if(focus){var b=list.querySelector('button[data-slug="'+focus.slug+'"][data-dir="'+focus.dir+'"]');if(b)b.focus()}
   }

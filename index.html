@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Digitalshoppen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=541c743b">
+<link rel="stylesheet" href="style.css?v=894bc6d9">
 </head>
 <body data-ex="index">
 <a class="skip" href="#main">Hoppa till huvudinnehåll</a>
@@ -32,13 +32,13 @@
     <button type="button" class="secondary" id="reorderBtn" aria-expanded="false" aria-controls="exList">Ändra ordning</button>
   </div>
   <ol class="ex-list" id="exList" role="list">
-      <li data-slug="kontraster"><span class="ex-name">Kontraster</span><span class="ex-links"><a href="kontraster-problem.html">Kontraster: problem</a><a href="kontraster-losning.html">Kontraster: lösning</a></span></li>
-      <li data-slug="reflow"><span class="ex-name">Responsivitet/Reflow</span><span class="ex-links"><a href="reflow-problem.html">Responsivitet/Reflow: problem</a><a href="reflow-losning.html">Responsivitet/Reflow: lösning</a></span></li>
-      <li data-slug="dragrorelser"><span class="ex-name">Dragrörelser</span><span class="ex-links"><a href="dragrorelser-problem.html">Dragrörelser: problem</a><a href="dragrorelser-losning.html">Dragrörelser: lösning</a></span></li>
-      <li data-slug="fokusordning"><span class="ex-name">Fokusordning</span><span class="ex-links"><a href="fokusordning-problem.html">Fokusordning: problem</a><a href="fokusordning-losning.html">Fokusordning: lösning</a></span></li>
-      <li data-slug="rubriker"><span class="ex-name">Rubriker</span><span class="ex-links"><a href="rubriker-problem.html">Rubriker: problem</a><a href="rubriker-losning.html">Rubriker: lösning</a></span></li>
-      <li data-slug="sprakdelar"><span class="ex-name">Språkdelar</span><span class="ex-links"><a href="sprakdelar-problem.html">Språkdelar: problem</a><a href="sprakdelar-losning.html">Språkdelar: lösning</a></span></li>
-      <li data-slug="namn-roll-varde"><span class="ex-name">Namn, roll, värde</span><span class="ex-links"><a href="namn-roll-varde-problem.html">Namn, roll, värde: problem</a><a href="namn-roll-varde-losning.html">Namn, roll, värde: lösning</a></span></li>
+      <li data-slug="kontraster"><h3 class="ex-name"><span class="ex-num">1.</span> Kontraster</h3><span class="ex-links"><a href="kontraster-problem.html">Kontraster: problem</a><a href="kontraster-losning.html">Kontraster: lösning</a></span></li>
+      <li data-slug="reflow"><h3 class="ex-name"><span class="ex-num">2.</span> Responsivitet/Reflow</h3><span class="ex-links"><a href="reflow-problem.html">Responsivitet/Reflow: problem</a><a href="reflow-losning.html">Responsivitet/Reflow: lösning</a></span></li>
+      <li data-slug="dragrorelser"><h3 class="ex-name"><span class="ex-num">3.</span> Dragrörelser</h3><span class="ex-links"><a href="dragrorelser-problem.html">Dragrörelser: problem</a><a href="dragrorelser-losning.html">Dragrörelser: lösning</a></span></li>
+      <li data-slug="fokusordning"><h3 class="ex-name"><span class="ex-num">4.</span> Fokusordning</h3><span class="ex-links"><a href="fokusordning-problem.html">Fokusordning: problem</a><a href="fokusordning-losning.html">Fokusordning: lösning</a></span></li>
+      <li data-slug="rubriker"><h3 class="ex-name"><span class="ex-num">5.</span> Rubriker</h3><span class="ex-links"><a href="rubriker-problem.html">Rubriker: problem</a><a href="rubriker-losning.html">Rubriker: lösning</a></span></li>
+      <li data-slug="sprakdelar"><h3 class="ex-name"><span class="ex-num">6.</span> Språkdelar</h3><span class="ex-links"><a href="sprakdelar-problem.html">Språkdelar: problem</a><a href="sprakdelar-losning.html">Språkdelar: lösning</a></span></li>
+      <li data-slug="namn-roll-varde"><h3 class="ex-name"><span class="ex-num">7.</span> Namn, roll, värde</h3><span class="ex-links"><a href="namn-roll-varde-problem.html">Namn, roll, värde: problem</a><a href="namn-roll-varde-losning.html">Namn, roll, värde: lösning</a></span></li>
   </ol>
   <p class="ex-tools" id="exTools" hidden><button type="button" class="secondary" id="resetOrder">Återställ standardordning</button></p>
   <div id="orderStatus" class="sr" role="status" aria-live="polite"></div>
@@ -69,7 +69,7 @@
   function say(t){status.textContent='';setTimeout(function(){status.textContent=t},80)}
   function render(focus){
     list.innerHTML=order.map(function(slug,i){var n=nameOf(slug);
-      return '<li data-slug="'+slug+'"><span class="ex-name"><span class="ex-num">'+(i+1)+'.</span> '+n+'</span><span class="ex-links"><a href="'+slug+'-problem.html">'+n+': problem</a><a href="'+slug+'-losning.html">'+n+': lösning</a></span>'+
+      return '<li data-slug="'+slug+'"><h3 class="ex-name"><span class="ex-num">'+(i+1)+'.</span> '+n+'</h3><span class="ex-links"><a href="'+slug+'-problem.html">'+n+': problem</a><a href="'+slug+'-losning.html">'+n+': lösning</a></span>'+
         (editing?'<span class="ex-move"><button type="button" class="secondary" data-dir="-1" data-slug="'+slug+'">Flytta upp<span class="sr">, '+n+'</span></button><button type="button" class="secondary" data-dir="1" data-slug="'+slug+'">Flytta ned<span class="sr">, '+n+'</span></button></span>':'')+'</li>'}).join('');
     if(focus){var b=list.querySelector('button[data-slug="'+focus.slug+'"][data-dir="'+focus.dir+'"]');if(b)b.focus()}
   }
