@@ -1,4 +1,4 @@
-const DEMO_ORDER=[{"slug":"kontraster","name":"Kontraster"},{"slug":"dragrorelser","name":"Dragrörelser"},{"slug":"reflow","name":"Responsivitet/Reflow"},{"slug":"fokusordning","name":"Fokusordning"},{"slug":"rubriker","name":"Rubriker"},{"slug":"sprakdelar","name":"Språkdelar"},{"slug":"namn-roll-varde","name":"Namn, roll, värde"}];
+const DEMO_ORDER=[{"slug":"kontraster","name":"Kontraster"},{"slug":"reflow","name":"Responsivitet/Reflow"},{"slug":"dragrorelser","name":"Dragrörelser"},{"slug":"fokusordning","name":"Fokusordning"},{"slug":"rubriker","name":"Rubriker"},{"slug":"sprakdelar","name":"Språkdelar"},{"slug":"namn-roll-varde","name":"Namn, roll, värde"}];
 
 
 /* ---------- Hjälpfunktioner ---------- */

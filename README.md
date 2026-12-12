@@ -13,8 +13,8 @@ Med knappen Ändra ordning kan exemplen flyttas upp och ned. Ordningen sparas i 
 | Exempel | Problem | Lösning |
 |---|---|---|
 | Kontraster | kontraster-problem.html | kontraster-losning.html |
-| Dragrörelser | dragrorelser-problem.html | dragrorelser-losning.html |
 | Responsivitet/Reflow | reflow-problem.html | reflow-losning.html |
+| Dragrörelser | dragrorelser-problem.html | dragrorelser-losning.html |
 | Fokusordning | fokusordning-problem.html | fokusordning-losning.html |
 | Rubriker | rubriker-problem.html | rubriker-losning.html |
 | Språkdelar | sprakdelar-problem.html | sprakdelar-losning.html |

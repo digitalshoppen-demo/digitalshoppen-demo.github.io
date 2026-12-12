@@ -20,8 +20,8 @@ const { EXAMPLES, crumbsHTML } = ctx.__X;
 // Ordning, filnamn och visningsnamn
 const ORDER = [
   ['kontrast',     'kontraster',     'Kontraster'],
-  ['dragning',     'dragrorelser',   'Dragrörelser'],
   ['reflow',       'reflow',         'Responsivitet/Reflow'],
+  ['dragning',     'dragrorelser',   'Dragrörelser'],
   ['fokusordning', 'fokusordning',   'Fokusordning'],
   ['rubriker',     'rubriker',       'Rubriker'],
   ['sprak',        'sprakdelar',     'Språkdelar'],
