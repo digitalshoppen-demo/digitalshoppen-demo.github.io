@@ -344,7 +344,7 @@ const EXAMPLES=[
       add.addEventListener('click',()=>{
         const n=parseInt(qty.value,10)||1; count+=n; setCart(count);
         status.textContent='';
-        setTimeout(()=>{status.textContent=`${n} USB-C-kabel Flätad tillagd. ${count} ${count===1?'produkt':'produkter'} i varukorgen.`},250);
+        setTimeout(()=>{status.textContent=`${n} USB-C-kabel Flätad tillagd, totalt ${count} ${count===1?'produkt':'produkter'} i varukorgen.`},250);
       });
     }
   }}
