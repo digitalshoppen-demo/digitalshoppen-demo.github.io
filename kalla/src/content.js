@@ -140,8 +140,8 @@ const EXAMPLES=[
       buy:`<button type="button" class="primary" id="addApple">Lägg i varukorgen</button>${wishBtn()}`})}
     <div id="cartStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
     ${similar([{img:'apples',name:'Päron Gyllen',price:'39,95 kr'},{img:'apples',name:'Äpplen Syrliga',price:'29,95 kr'},{img:'apples',name:'Fruktkorg Kontor',price:'249 kr'}])}`;},
-  overlay(){return `<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  overlay(v){return `<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="drawer" id="drawer" role="dialog"${v==='losning'?' aria-modal="true"':''} aria-labelledby="drawerTitle" hidden>
       <div class="drawer-head"><h2 id="drawerTitle">Din varukorg</h2></div>
       <div class="drawer-block">
         <p class="label-block" id="deliveryLbl">Välj leveranssätt</p>
