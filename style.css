@@ -307,3 +307,7 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
  .drawer-item img{width:56px;height:56px}
  .item-side{grid-column:2;justify-content:flex-start}
 }
+
+/* Favoritknapp */
+.fav-btn.is-on svg{fill:currentColor}
+.fav-btn.is-on{color:#B42318;border-color:#B42318}

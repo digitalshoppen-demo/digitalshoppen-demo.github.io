@@ -325,23 +325,27 @@ const EXAMPLES=[
       :`<div class="field"><label for="length">Välj längd</label><select id="length"><option>0,5 meter</option><option selected>1 meter</option><option>2 meter</option><option>3 meter</option></select></div>`;
     return `${product({imgKey:'cable1',alt:'Svart flätad USB-C-kabel som ligger hoprullad i en ögla.',title:'USB-C-kabel Flätad',price:'149 kr',
       desc:'Flätad kabel för laddning och dataöverföring.',fields:length,
-      buy:`${stepper('qty-cable')}<button type="button" class="primary" id="addCable">Lägg i varukorgen</button>${wishBtn()}`})}
+      buy:`${stepper('qty-cable')}<button type="button" class="primary" id="addCable">Lägg i varukorgen</button><button type="button" class="icon-btn fav-btn" id="favBtn" aria-label="Favoritmarkera"${v==='losning'?' aria-pressed="false"':''}>${ICON.heart}</button>`})}
       ${v==='losning'?'<div id="cableStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>':''}
     ${similar([{img:'cable2',name:'USB-C-kabel Grön',price:'169 kr'},{img:'cable1',name:'USB-C-kabel Kort',price:'119 kr'},{img:'cable2',name:'USB-C-kabel Lång',price:'219 kr'}])}`;},
   init(v){
-    const add=$('#addCable'),qty=$('#qty-cable');
+    const add=$('#addCable'),qty=$('#qty-cable'),fav=$('#favBtn');
+    let count=1; setCart(count);
+    fav.addEventListener('click',()=>{
+      const on=!fav.classList.contains('is-on'); fav.classList.toggle('is-on',on);
+      if(v==='losning') fav.setAttribute('aria-pressed',String(on));
+    });
     if(v==='problem'){
       const btn=$('#comboBtn'),menu=$('#lengthMenu');
       btn.addEventListener('click',()=>{menu.hidden=!menu.hidden;btn.setAttribute('aria-expanded',String(!menu.hidden))});
       $$('button',menu).forEach(b=>b.addEventListener('click',()=>{$('#comboValue').textContent=b.textContent;menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}));
-      add.addEventListener('click',()=>setCart(parseInt(qty.value,10)||1));
+      add.addEventListener('click',()=>{count+=parseInt(qty.value,10)||1;setCart(count)});
     } else {
-      const sel=$('#length'),status=$('#cableStatus');
+      const status=$('#cableStatus');
       add.addEventListener('click',()=>{
-        const n=parseInt(qty.value,10)||1,sum=n*149;
-        setCart(n);
+        const n=parseInt(qty.value,10)||1; count+=n; setCart(count);
         status.textContent='';
-        setTimeout(()=>{status.textContent=`USB-C-kabel Flätad, ${sel.value}, ${n} ${n===1?'styck':'stycken'}, tillagd i varukorgen. Summa ${sum} kronor.`},250);
+        setTimeout(()=>{status.textContent=`${n} USB-C-kabel Flätad tillagd. ${count} ${count===1?'produkt':'produkter'} i varukorgen.`},250);
       });
     }
   }}
