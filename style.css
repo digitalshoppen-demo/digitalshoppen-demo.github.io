@@ -315,10 +315,10 @@ body[data-ex=dragning][data-v=problem] .track.dragging{cursor:grabbing;scroll-be
 .fav-btn.is-on{color:#B42318;border-color:#B42318}
 
 .field+.price-row{margin-top:4px}
-/* Mobil: större kort i karusellen (cirka 2,2 kort synliga i stället för 3,5) */
+/* Mobil: större kort i karusellen (cirka 1,75 kort synliga i stället för 3,5) */
 @media (max-width:600px){
-.track .card{flex-basis:calc((100% - 2*var(--gap))/2.2);padding:10px}
-.track .card img{height:34vw}
-.track .card-title{font-size:1rem}
+.track .card{flex-basis:calc((100% - var(--gap))/1.75);padding:10px}
+.track .card img{height:44vw}
+.track .card-title{font-size:1.1rem}
 .track .card p{font-size:1rem}
 }
